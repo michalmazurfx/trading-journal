@@ -1226,6 +1226,10 @@
                 <span>M15 History</span>
             </div>
             
+            <div class="nav-item" onclick="switchTab('payouts')">
+                <span class="icon">💰</span>
+                <span>Payouts &amp; Costs</span>
+            </div>
             <div class="nav-item" onclick="switchTab('settings')">
                 <span class="icon">⚙️</span>
                 <span>Settings</span>
@@ -1676,6 +1680,112 @@
             </div>
         </div>
         
+        <!-- Payouts & Costs Tab -->
+        <div id="payouts" class="tab-content">
+            <div class="container">
+                <div class="header">
+                    <h1>💰 Payouts &amp; Costs</h1>
+                    <div class="subtitle" id="pc-since">Spends and payouts from 1 December 2026</div>
+                </div>
+
+                <div class="stats-grid" style="margin-bottom:20px;">
+                    <div class="stat-box"><div class="value" id="totalPayoutsGross" style="color:#27ae60;">$0.00</div><div class="label">Payouts (gross withdrawn)</div></div>
+                    <div class="stat-box"><div class="value" id="totalPayoutsNet" style="color:#27ae60;">$0.00</div><div class="label">Payouts (net received)</div></div>
+                    <div class="stat-box"><div class="value" id="totalCosts" style="color:#e74c3c;">$0.00</div><div class="label">Costs (evals, resets)</div></div>
+                    <div class="stat-box"><div class="value" id="netPayouts">$0.00</div><div class="label">Net (received − costs)</div></div>
+                </div>
+
+                <div class="content-grid">
+                    <div class="card">
+                        <h2>💵 Add Payout</h2>
+                        <div class="input-row">
+                            <div class="input-group">
+                                <label>Date</label>
+                                <input type="date" id="payout-date">
+                            </div>
+                            <div class="input-group">
+                                <label>Company</label>
+                                <input type="text" id="payout-company" placeholder="e.g. Tradeify">
+                            </div>
+                        </div>
+                        <div class="input-row">
+                            <div class="input-group">
+                                <label>Gross amount withdrawn ($)</label>
+                                <input type="number" id="payout-amount" step="0.01" min="0" placeholder="e.g. 2000" oninput="updatePayoutPreview()">
+                            </div>
+                            <div class="input-group">
+                                <label>Profit split (%)</label>
+                                <input type="number" id="payout-split" step="1" min="0" max="100" value="90" oninput="updatePayoutPreview()">
+                            </div>
+                        </div>
+                        <div class="input-row">
+                            <div class="input-group">
+                                <label>Net received ($)</label>
+                                <input type="number" id="payout-net" readonly placeholder="calculated">
+                            </div>
+                            <div class="input-group">
+                                <label>Note (optional)</label>
+                                <input type="text" id="payout-note" placeholder="e.g. First payout">
+                            </div>
+                        </div>
+                        <button class="btn" onclick="addPayout()">Add Payout</button>
+                    </div>
+
+                    <div class="card">
+                        <h2>🧾 Add Cost</h2>
+                        <div class="input-row">
+                            <div class="input-group">
+                                <label>Type</label>
+                                <select id="cost-type">
+                                    <option value="challenge">Challenge / eval</option>
+                                    <option value="s2f">S2F</option>
+                                    <option value="reset">Reset</option>
+                                </select>
+                            </div>
+                            <div class="input-group">
+                                <label>Company</label>
+                                <input type="text" id="cost-company" placeholder="e.g. Tradeify, TopOne">
+                            </div>
+                        </div>
+                        <div class="input-row">
+                            <div class="input-group">
+                                <label>Account size ($)</label>
+                                <input type="number" id="cost-size" step="1000" min="0" placeholder="e.g. 150000">
+                            </div>
+                            <div class="input-group">
+                                <label>Price paid ($)</label>
+                                <input type="number" id="cost-price" step="0.01" min="0" placeholder="e.g. 89">
+                            </div>
+                        </div>
+                        <div class="input-row">
+                            <div class="input-group">
+                                <label>Date</label>
+                                <input type="date" id="cost-date">
+                            </div>
+                            <div class="input-group">
+                                <label>Status</label>
+                                <select id="cost-status">
+                                    <option value="pending">Pending</option>
+                                    <option value="passed">Passed ✅</option>
+                                    <option value="failed">Failed ❌</option>
+                                </select>
+                            </div>
+                        </div>
+                        <button class="btn" onclick="addCost()">Add Cost</button>
+                    </div>
+                </div>
+
+                <div class="card" style="margin-top:20px;">
+                    <h2>📜 Payout History</h2>
+                    <div id="payoutHistory" style="overflow-x:auto;"><div class="no-data">No payouts yet</div></div>
+                </div>
+                <div class="card" style="margin-top:20px;">
+                    <h2>📜 Cost History</h2>
+                    <div id="costHistory" style="overflow-x:auto;"><div class="no-data">No costs yet</div></div>
+                </div>
+            </div>
+        </div>
+
                 <!-- Settings Tab -->
         <div id="settings" class="tab-content">
             <div class="container">
@@ -3023,7 +3133,7 @@
             event.target.closest('.nav-item').classList.add('active');
             if (tabName === 'settings') renderSettingsPage();
             if (tabName === 'discipline') dscRender();
-            if (tabName === 'payouts')
+            if (tabName === 'payouts') renderPayoutsTab();
             if (tabName === 'trade-history') renderTradeHistory();
             if (tabName === 'calendar') {
                 generateCalendarAccountFilter();
@@ -5627,14 +5737,16 @@
         }
         
         function addPayout() {
-            const accountId = document.getElementById('payout-account').value;
+            const companyEl = document.getElementById('payout-company');
+            const company = companyEl ? companyEl.value.trim() : '';
+            const accountId = '';
             const grossAmount = parseFloat(document.getElementById('payout-amount').value);
             const splitPercent = parseInt(document.getElementById('payout-split').value);
             const netAmount = grossAmount * (splitPercent / 100);
             const date = document.getElementById('payout-date').value;
             const note = document.getElementById('payout-note').value || 'Payout';
             
-            if (!accountId || isNaN(grossAmount) || grossAmount <= 0 || !date) {
+            if (isNaN(grossAmount) || grossAmount <= 0 || !date) {
                 alert('Please fill in all required fields');
                 return;
             }
@@ -5642,7 +5754,8 @@
             const payout = {
                 id: Date.now(),
                 accountId: accountId,
-                accountName: ACCOUNTS[accountId] ? ACCOUNTS[accountId].name : accountId,
+                accountName: company,
+                company: company,
                 grossAmount: grossAmount,
                 netAmount: netAmount,
                 splitPercent: splitPercent,
@@ -5681,7 +5794,8 @@
                 }
             }, 100);
             
-            alert(`✅ Payout recorded for ${ACCOUNTS[accountId].name}\n\nGross (withdrawn): $${grossAmount.toFixed(2)}\nSplit: ${splitPercent}%\nNet (received): $${netAmount.toFixed(2)}`);
+            if (companyEl) companyEl.value = '';
+            alert(`✅ Payout recorded${company ? ' for ' + company : ''}\n\nGross (withdrawn): $${grossAmount.toFixed(2)}\nSplit: ${splitPercent}%\nNet (received): $${netAmount.toFixed(2)}`);
         }
         
         function deletePayout(id) {
@@ -5776,7 +5890,12 @@
             }
         }
         
+        const PC_START = '2026-12-01'; // payouts & costs tracked from this date
+        function pcPayouts() { return payouts.filter(p => (p.date || '') >= PC_START); }
+        function pcCosts() { return costs.filter(c => (c.date || '') >= PC_START); }
         function renderPayoutsTab() {
+            const payouts = pcPayouts();
+            const costs = pcCosts();
             // Update summary
             const totalPayoutsGross = payouts.reduce((sum, p) => sum + (p.grossAmount || p.amount || 0), 0);
             const totalPayoutsNet = payouts.reduce((sum, p) => sum + (p.netAmount || p.amount || 0), 0);
@@ -5809,7 +5928,7 @@
                             <thead>
                                 <tr style="border-bottom: 2px solid #e0e0e0;">
                                     <th style="text-align: left; padding: 10px; font-weight: 600;">Date</th>
-                                    <th style="text-align: left; padding: 10px; font-weight: 600;">Account</th>
+                                    <th style="text-align: left; padding: 10px; font-weight: 600;">Company</th>
                                     <th style="text-align: right; padding: 10px; font-weight: 600;">Gross</th>
                                     <th style="text-align: center; padding: 10px; font-weight: 600;">Split</th>
                                     <th style="text-align: right; padding: 10px; font-weight: 600;">Net</th>
@@ -5825,7 +5944,7 @@
                                     return `
                                     <tr style="border-bottom: 1px solid #f0f0f0;">
                                         <td style="padding: 10px;">${p.date}</td>
-                                        <td style="padding: 10px;">${p.accountName}</td>
+                                        <td style="padding: 10px;">${p.company || ''}</td>
                                         <td style="padding: 10px; text-align: right; color: #27ae60; font-weight: 600;">$${gross.toFixed(2)}</td>
                                         <td style="padding: 10px; text-align: center; font-weight: 600; color: #7f8c8d;">${split}%</td>
                                         <td style="padding: 10px; text-align: right; color: #27ae60; font-weight: 600;">$${net.toFixed(2)}</td>
@@ -7799,7 +7918,8 @@
         blockedModel: 'model3', // model id that is off-plan
         flagHalfSize: true,     // ±0.5R trades are a rule break (fixed size or skip)
         requireGradeFirst: true,// "grade written before entry" must be ticked
-        streakGoal: 15
+        streakGoal: 15,
+        streakStart: '2026-11-26' // streak only counts trading days from this date
     };
     // Rule values that the 25 Nov game plan replaced. Old saved settings get these once.
     var PLAN_V2_KEYS = ['baseRisk', 'windows', 'platformOpen', 'maxTrades', 'dailyStopR', 'dailyTargetR', 'dailyLock',
@@ -8011,14 +8131,16 @@
     var planMinSizeBusy = {};
     function planIsMinSizeDay(date) {
         if (planMinSizeBusy[date]) return false;
-        var before = planTradingDays().filter(function (d) { return d < date; });
+        var from = planSettings.streakStart || '';
+        var before = planTradingDays().filter(function (d) { return d < date && (!from || d >= from); });
         if (!before.length) return false;
         planMinSizeBusy[date] = true;
         try { return !planDayStatus(before[before.length - 1]).clean; }
         finally { delete planMinSizeBusy[date]; }
     }
     function planStreak() {
-        var list = planTradingDays();
+        var from = planSettings.streakStart || '';
+        var list = planTradingDays().filter(function (d) { return !from || d >= from; });
         var best = 0, run = 0, bestEnd = null;
         var st = list.map(function (d) { return { d: d, s: planDayStatus(d) }; });
         st.forEach(function (x) { run = x.s.clean ? run + 1 : 0; if (run > best) { best = run; bestEnd = x.d; } });
@@ -8106,6 +8228,7 @@
         planSettings.flagHalfSize = v('plan-halfSize').checked;
         planSettings.requireGradeFirst = v('plan-gradeFirst').checked;
         var goal = parseInt(v('plan-goal').value, 10); planSettings.streakGoal = goal > 0 ? goal : 15;
+        planSettings.streakStart = v('plan-streakStart').value || '';
         planSettings.version = PLAN_VERSION;
         planPersist(); planRenderAll();
         var s = document.getElementById('plan-saved'); if (s) { s.textContent = '✓ Saved'; setTimeout(function () { s.textContent = ''; }, 1500); }
@@ -8163,6 +8286,8 @@
             '<div class="input-group"><label>Next trade after a loss must be</label><select id="plan-afterLoss" style="' + inputStyle + '">' + afterOpts + '</select></div>' +
             '<div class="input-group"><label>Off-plan model</label><select id="plan-blockedModel" style="' + inputStyle + '">' + modelOpts + '</select></div>' +
             field('Clean days in a row goal', 'plan-goal', s.streakGoal || 15, 'number', 'step="1" min="1"') +
+            '</div><div class="input-row">' +
+            field('Streak counts from', 'plan-streakStart', s.streakStart || '', 'date') +
             '</div>' +
             check('plan-halfSize', s.flagHalfSize, 'Half-size trades (±0.5R) count as a rule break') +
             check('plan-gradeFirst', s.requireGradeFirst, 'Require "grade written before entry" on new trades') +
@@ -8281,7 +8406,7 @@
             '<div style="color:var(--text-secondary); font-weight:600;">Best: ' + s.best + ' · Goal: ' + goal + '</div></div>' +
             '<div style="margin:10px 0; background:var(--border-color); border-radius:6px; height:10px; overflow:hidden;"><div style="height:100%; width:' + pct + '%; background:linear-gradient(90deg,#f39c12,#e74c3c);"></div></div>' +
             '<div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; font-size:0.85em; color:var(--text-secondary);">' +
-            '<div>Last ' + s.recent.length + ' trading days: ' + dots + '</div><div>' + planEsc(breakTxt) + '</div></div>' + gate +
+            '<div>' + (s.recent.length ? 'Last ' + s.recent.length + ' trading day' + (s.recent.length === 1 ? '' : 's') + ': ' + dots : 'No trading days yet') + (planSettings.streakStart ? ' (since ' + planEsc(planFmtDate(planSettings.streakStart)) + ')' : '') + '</div><div>' + planEsc(breakTxt) + '</div></div>' + gate +
             '<div style="font-size:0.85em; color:var(--text-secondary); margin-top:10px;"><strong>Today:</strong> ' + planEsc(tb.info) + ' · platform opens ' + planEsc(planSettings.platformOpen) + '</div>' + tb.html +
             '<div style="font-size:0.8em; color:var(--text-secondary); margin-top:8px;">A clean day = every trade on plan and the account check has no problem (gap, lock, trade count, single loss). Days without trades don\'t count or break it.</div>' +
             '</div>';
@@ -8418,6 +8543,14 @@
             updateDisplay = function () { var r = orig.apply(this, arguments); try { planRenderCheck(); planLiveCheck(); } catch (e) {} return r; };
             updateDisplay.__plan = true;
         }
+        // Payouts & Costs: refresh the tab after every change
+        ['addPayout', 'deletePayout', 'addCost', 'deleteCost', 'updateCostStatus'].forEach(function (fn) {
+            var orig = window[fn];
+            if (typeof orig !== 'function' || orig.__pc) return;
+            window[fn] = function () { var r = orig.apply(this, arguments); try { if (document.getElementById('totalPayoutsGross')) renderPayoutsTab(); } catch (e) {} return r; };
+            window[fn].__pc = true;
+        });
+        ['payout-date', 'cost-date'].forEach(function (id) { var el = document.getElementById(id); if (el && !el.value) el.value = planToday(); });
         if (typeof switchTab === 'function' && !switchTab.__plan) {
             var origTab = switchTab;
             switchTab = function (name) { var r = origTab.apply(this, arguments); if (name === 'settings') { try { planRenderSettings(); } catch (e) {} } return r; };
