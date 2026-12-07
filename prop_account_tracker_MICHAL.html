@@ -1104,7 +1104,7 @@
                 <span class="icon">📊</span>
                 <span>Overview</span>
             </div>
-            <div class="nav-item" onclick="switchTab('calendar')">
+            <div class="nav-item" onclick="calMode = 'new'; switchTab('calendar')">
                 <span class="icon">📅</span>
                 <span>Calendar</span>
             </div>
@@ -1128,6 +1128,10 @@
             <div class="nav-item" onclick="switchTab('settings')">
                 <span class="icon">⚙️</span>
                 <span>Settings</span>
+            </div>
+            <div class="nav-item" onclick="calMode = 'old'; switchTab('calendar')">
+                <span class="icon">🗂️</span>
+                <span>Calendar Old H1</span>
             </div>
         </div>
         <div class="theme-toggle-container">
@@ -1321,7 +1325,7 @@
         <div id="calendar" class="tab-content">
             <div class="container">
                 <div class="header">
-                    <h1>📅 Calendar</h1>
+                    <h1 id="cal-heading">📅 Calendar</h1>
                     <div class="subtitle" id="cal-monthLabel">Monthly P&L Overview</div>
                 </div>
                 
@@ -3002,9 +3006,17 @@
             renderCalendar();
         }
         
+        // Calendar = trades of the new model (M15/H1 Continuation/Reversal).
+        // Calendar Old H1 = every other trade (old models 1-4).
+        var calMode = 'new';
+        const CAL_NEW_MODELS = ['m15_cont', 'm15_rev', 'h1_cont', 'h1_rev'];
+        function calTrades() {
+            const isNew = t => CAL_NEW_MODELS.includes(t.model);
+            return trades.filter(t => calMode === 'old' ? !isNew(t) : isNew(t));
+        }
         function getDayPnl(dateStr) {
             // For R journal, just return total R for the day
-            const tradeR = trades
+            const tradeR = calTrades()
                 .filter(t => t.date === dateStr && t.result !== 'be_win' && t.result !== 'be_loss')
                 .reduce((sum, t) => sum + (t.rValue || 0), 0);
             
@@ -3013,12 +3025,12 @@
         
         function getDayTrades(dateStr) {
             // Simple count of trades for the day
-            return trades.filter(t => t.date === dateStr).length;
+            return calTrades().filter(t => t.date === dateStr).length;
         }
         
         function getDayR(dateStr) {
             // For R journal - sum R values, BE trades count as 0
-            return trades
+            return calTrades()
                 .filter(t => t.date === dateStr && t.result !== 'be_win' && t.result !== 'be_loss')
                 .reduce((sum, t) => sum + (t.rValue || 0), 0);
         }
@@ -3026,6 +3038,8 @@
         function renderCalendar() {
             const monthNames = ['January','February','March','April','May','June','July','August','September','October','November','December'];
             const title = `${monthNames[calMonth]} ${calYear}`;
+            const calHead = document.getElementById('cal-heading');
+            if (calHead) calHead.textContent = calMode === 'old' ? '🗂️ Calendar Old H1' : '📅 Calendar';
             document.getElementById('cal-title').textContent = title;
             document.getElementById('cal-monthLabel').textContent = title;
             
@@ -3205,7 +3219,7 @@
                 logging: false
             }).then(canvas => {
                 const monthNames = ['January','February','March','April','May','June','July','August','September','October','November','December'];
-                const filename = `trading-calendar-${monthNames[calMonth]}-${calYear}.jpg`;
+                const filename = `trading-calendar${calMode === 'old' ? '-old-h1' : ''}-${monthNames[calMonth]}-${calYear}.jpg`;
                 const link = document.createElement('a');
                 link.download = filename;
                 link.href = canvas.toDataURL('image/jpeg', 0.95);
