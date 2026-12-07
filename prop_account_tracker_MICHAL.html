@@ -1072,87 +1072,6 @@
             transform: translateX(26px);
         }
 
-        /* ═══ DISCIPLINE TAB ═══ */
-        .dsc-wrap { max-width: 720px; margin: 0 auto; }
-        .dsc-datebar { display: flex; gap: 8px; align-items: center; margin-bottom: 14px; }
-        .dsc-datebar .dsc-btn { flex: 0 0 auto; min-width: 48px; }
-        .dsc-datebar input[type="date"] { flex: 1; min-width: 0; }
-        .dsc-score { background: var(--card-bg); border-radius: 14px; padding: 16px; margin-bottom: 12px; box-shadow: 0 4px 14px var(--card-shadow); text-align: center; }
-        .dsc-big { font-size: 3em; font-weight: 800; color: var(--text-primary); line-height: 1; }
-        .dsc-big span { font-size: 0.45em; color: var(--text-secondary); font-weight: 600; }
-        .dsc-dots { margin: 10px 0 6px; font-size: 1.3em; letter-spacing: 6px; }
-        .dsc-meta { font-size: 0.85em; color: var(--text-secondary); }
-        .dsc-card { background: var(--card-bg); border-radius: 14px; padding: 16px; margin-bottom: 12px; box-shadow: 0 4px 14px var(--card-shadow); border-left: 5px solid var(--border-color); }
-        .dsc-card.pass { border-left-color: #27ae60; }
-        .dsc-card.fail { border-left-color: #e74c3c; }
-        .dsc-card.missed { border-left-color: #f39c12; }
-        .dsc-card h3 { margin: 0 0 6px 0; font-size: 1.05em; color: var(--text-primary); display: flex; justify-content: space-between; align-items: center; gap: 8px; }
-        .dsc-badge { font-size: 0.78em; font-weight: 700; padding: 3px 10px; border-radius: 20px; white-space: nowrap; }
-        .dsc-badge.pass { background: #d4edda; color: #155724; }
-        .dsc-badge.fail { background: #f8d7da; color: #721c24; }
-        .dsc-badge.todo { background: var(--stat-box-bg); color: var(--text-secondary); border: 1px solid var(--border-color); }
-        .dsc-badge.missed { background: #fff3cd; color: #856404; }
-        .dsc-row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
-        .dsc-btn { flex: 1 1 auto; min-height: 44px; padding: 10px 12px; border: 2px solid var(--border-color); border-radius: 10px; background: var(--stat-box-bg); color: var(--text-primary); font-size: 15px; font-weight: 600; cursor: pointer; transition: background 0.15s, border-color 0.15s; }
-        .dsc-btn:hover { border-color: #667eea; }
-        .dsc-btn.on { background: #27ae60; border-color: #27ae60; color: #fff; }
-        .dsc-btn.bad.on { background: #e74c3c; border-color: #e74c3c; }
-        .dsc-input { width: 100%; min-height: 44px; padding: 10px 12px; border: 2px solid var(--border-color); border-radius: 10px; background: var(--input-bg); color: var(--text-primary); font-size: 16px; }
-        .dsc-field { flex: 1 1 120px; min-width: 0; }
-        .dsc-field label { display: block; font-size: 0.8em; color: var(--text-secondary); font-weight: 600; margin-bottom: 4px; }
-        .dsc-hint { font-size: 0.85em; color: var(--text-secondary); margin-top: 4px; }
-        .dsc-note { margin-top: 8px; padding: 8px 12px; border-radius: 8px; font-size: 0.9em; font-weight: 600; }
-        .dsc-note.bad { background: #f8d7da; color: #721c24; }
-        .dsc-sync { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; font-size: 0.9em; color: var(--text-primary); background: var(--card-bg); border-radius: 12px; padding: 10px 14px; margin-bottom: 12px; box-shadow: 0 2px 8px var(--card-shadow); }
-        .dsc-sync .dsc-btn { flex: 0 0 auto; min-height: 36px; padding: 6px 14px; font-size: 14px; }
-        .dsc-settings-toggle { width: 100%; margin-top: 4px; }
-        .dsc-settings { background: var(--card-bg); border-radius: 14px; padding: 16px; margin-top: 10px; box-shadow: 0 4px 14px var(--card-shadow); }
-        .dsc-settings h3 { margin: 0 0 10px 0; color: var(--text-primary); }
-
-        .dsc-tabs { display: flex; gap: 6px; background: var(--stat-box-bg); padding: 4px; border-radius: 12px; margin-bottom: 12px; }
-        .dsc-tab { flex: 1; min-height: 42px; border: none; border-radius: 9px; background: transparent; color: var(--text-secondary); font-size: 15px; font-weight: 700; cursor: pointer; }
-        .dsc-tab.on { background: var(--card-bg); color: var(--text-primary); box-shadow: 0 2px 8px var(--card-shadow); }
-        .dsc-slot { margin: 10px 0 0 0; font-weight: 700; }
-        .dsc-supp-edit { display: flex; gap: 6px; margin-bottom: 6px; }
-        .dsc-supp-edit input[type="text"] { flex: 1 1 auto; min-width: 0; }
-        .dsc-supp-edit select { flex: 0 0 110px; width: 110px; }
-        .dsc-supp-edit .dsc-btn { flex: 0 0 56px; padding: 0 8px; }
-        .dsc-monthbar { display: flex; align-items: center; gap: 8px; margin-bottom: 10px; }
-        .dsc-monthbar .dsc-btn { flex: 0 0 auto; min-width: 48px; }
-        .dsc-monthname { flex: 1; text-align: center; font-weight: 700; font-size: 1.05em; color: var(--text-primary); }
-        .dsc-cal { display: grid; grid-template-columns: repeat(7, 1fr); gap: 5px; }
-        .dsc-dow { text-align: center; font-size: 0.75em; font-weight: 700; color: var(--text-secondary); padding-bottom: 2px; }
-        .dsc-cell { aspect-ratio: 1 / 1; min-height: 42px; border-radius: 10px; border: 2px solid transparent; display: flex; align-items: center; justify-content: center; font-family: inherit; padding: 0; position: relative; }
-        button.dsc-cell { cursor: pointer; }
-        .dsc-cell.empty { visibility: hidden; }
-        .dsc-cell .dn { position: absolute; top: 2px; left: 5px; font-size: 0.68em; font-weight: 600; opacity: 0.85; }
-        .dsc-cell .dn:only-child { position: static; font-size: 0.95em; }
-        .dsc-cell .sc { font-size: 1.2em; font-weight: 800; }
-        .dsc-cell.s5, .dsc-legend i.s5 { background: #1e8449; color: #fff; }
-        .dsc-cell.s4, .dsc-legend i.s4 { background: #7bc67e; color: #0b3d1a; }
-        .dsc-cell.s3, .dsc-legend i.s3 { background: #f4d03f; color: #3d3000; }
-        .dsc-cell.s2, .dsc-legend i.s2 { background: #f5a64a; color: #3d2600; }
-        .dsc-cell.s01, .dsc-legend i.s01 { background: #e74c3c; color: #fff; }
-        .dsc-cell.none, .dsc-legend i.none { background: transparent; border: 2px dashed var(--border-color); color: var(--text-secondary); }
-        .dsc-cell.future { background: var(--stat-box-bg); color: var(--text-secondary); opacity: 0.45; }
-        .dsc-cell.outp { opacity: 0.5; }
-        .dsc-cell.today { border-color: #667eea; box-shadow: 0 0 0 2px #667eea; }
-        .dsc-legend { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 12px; font-size: 0.8em; color: var(--text-secondary); }
-        .dsc-legend span { display: inline-flex; align-items: center; gap: 5px; }
-        .dsc-legend i { width: 14px; height: 14px; border-radius: 4px; display: inline-block; }
-        .dsc-tiles { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; margin-bottom: 12px; }
-        .dsc-tile { background: var(--card-bg); border-radius: 12px; padding: 12px 14px; box-shadow: 0 4px 14px var(--card-shadow); }
-        .dsc-tile b { display: block; font-size: 1.7em; line-height: 1.1; color: var(--text-primary); }
-        .dsc-tile b small { font-size: 0.5em; color: var(--text-secondary); font-weight: 600; }
-        .dsc-tile span { font-size: 0.8em; color: var(--text-secondary); }
-        .dsc-bar { display: flex; align-items: center; gap: 8px; margin: 8px 0; font-size: 0.9em; color: var(--text-primary); }
-        .dsc-bar .bl { flex: 0 0 88px; }
-        .dsc-bar .bt { flex: 1; height: 10px; background: var(--stat-box-bg); border: 1px solid var(--border-color); border-radius: 6px; overflow: hidden; }
-        .dsc-bar .bt i { display: block; height: 100%; background: #27ae60; }
-        .dsc-bar .bv { flex: 0 0 82px; text-align: right; font-weight: 600; font-size: 0.9em; }
-        .dsc-wk { display: grid; grid-template-columns: 1.8fr 1fr 0.5fr 0.9fr; gap: 6px; padding: 9px 0; border-bottom: 1px solid var(--border-color); font-size: 0.9em; color: var(--text-primary); align-items: center; }
-        .dsc-wk.hd { font-weight: 700; font-size: 0.78em; color: var(--text-secondary); padding-top: 2px; }
-        @media (min-width: 600px) { .dsc-tiles { grid-template-columns: repeat(4, 1fr); } }
 
         /* Phone layout: sidebar becomes a top bar (affects all tabs on narrow screens) */
         @media (max-width: 768px) {
@@ -1181,49 +1100,25 @@
             <p>Stay Disciplined. Stay Locked In.</p>
         </div>
         <div class="nav-menu">
-            <div class="nav-item" onclick="switchTab('discipline')">
-                <span class="icon">🔒</span>
-                <span>Discipline</span>
-            </div>
             <div class="nav-item active" onclick="switchTab('overview')">
                 <span class="icon">📊</span>
-                <span>H1 Overview</span>
+                <span>Overview</span>
             </div>
             <div class="nav-item" onclick="switchTab('calendar')">
                 <span class="icon">📅</span>
-                <span>H1 Calendar</span>
+                <span>Calendar</span>
             </div>
             <div class="nav-item" onclick="switchTab('performance')">
                 <span class="icon">📈</span>
-                <span>H1 Performance</span>
+                <span>Performance</span>
             </div>
             <div class="nav-item" onclick="switchTab('trade-history')">
                 <span class="icon">📋</span>
-                <span>H1 History</span>
+                <span>History</span>
             </div>
             <div class="nav-item" onclick="switchTab('journal')">
                 <span class="icon">📖</span>
-                <span>H1 Journal</span>
-            </div>
-            
-            <!-- M15 Separator -->
-            <div style="margin: 10px 12px 6px; border-top: 1px solid rgba(255,255,255,0.15); padding-top: 10px; font-size: 0.7em; color: rgba(255,255,255,0.4); letter-spacing: 1px; text-transform: uppercase;">M15 Setups</div>
-            
-            <div class="nav-item" onclick="switchTab('m15-overview')">
-                <span class="icon">⚡</span>
-                <span>M15 Overview</span>
-            </div>
-            <div class="nav-item" onclick="switchTab('m15-calendar')">
-                <span class="icon">📅</span>
-                <span>M15 Calendar</span>
-            </div>
-            <div class="nav-item" onclick="switchTab('m15-performance')">
-                <span class="icon">📈</span>
-                <span>M15 Performance</span>
-            </div>
-            <div class="nav-item" onclick="switchTab('m15-history')">
-                <span class="icon">📋</span>
-                <span>M15 History</span>
+                <span>Journal</span>
             </div>
             
             <div class="nav-item" onclick="switchTab('payouts')">
@@ -1263,12 +1158,12 @@
             <!-- Trade Entry Form -->
             <div class="card">
                 <h2>📝 Log Trade</h2>
-                <p style="margin-bottom: 20px; color: #7f8c8d;">Track your R-based performance</p>
+                <p style="margin-bottom: 20px; color: #7f8c8d;">M15 model (from 7 Dec 2026). Times in New York time.</p>
                 
                 <div class="input-row">
                     <div class="input-group">
                         <label>Result</label>
-                        <select id="tradeResult" onchange="updateResultHint()">
+                        <select id="tradeResult" onchange="m15RFromResult('tradeResult', 'tradeRValue'); updateResultHint(); if (window.planLiveCheck) planLiveCheck();">
                             <option value="win">🟢 WIN</option>
                             <option value="loss">🔴 LOSS</option>
                             <option value="be_win">🟡 BE/WIN</option>
@@ -1304,7 +1199,7 @@
                         </select>
                     </div>
                     <div class="input-group">
-                        <label>Model Used</label>
+                        <label>Setup</label>
                         <select id="tradeModel">
                             <option value="model1">Model 1</option>
                         </select>
@@ -1323,13 +1218,8 @@
                     </div>
                     <div class="input-group">
                         <label>R Value</label>
-                        <select id="tradeRValue" onchange="syncResultFromR(); updateBatchPreview()">
-                            <option value="1">+1R (Win)</option>
-                            <option value="-1">-1R (Loss)</option>
-                            <option value="0.5">+0.5R (Half Win)</option>
-                            <option value="-0.5">-0.5R (Half Loss)</option>
-                            <option value="0">0R (BE)</option>
-                        </select>
+                        <input type="number" id="tradeRValue" step="0.05" value="0.8" readonly style="background:var(--bg-secondary);">
+                                                <div style="font-size:0.8em; color:var(--text-secondary); margin-top:4px;">Set by the result: win +0.8R, loss -1R, BE 0R</div>
                         <!-- hidden riskSize always 1 -->
                         <input type="hidden" id="tradeRiskSize" value="1">
                     </div>
@@ -1362,19 +1252,6 @@
                     <input type="text" id="tradeNote" placeholder="e.g., FOMO after missing setup">
                 </div>
                 
-                <div class="input-row">
-                    <div class="input-group">
-                        <label>Risk on lead account ($, optional)</label>
-                        <input type="number" id="tradeRiskDollar" step="1" min="0" placeholder="e.g. 200">
-                    </div>
-                    <div class="input-group" style="display:flex; align-items:flex-end;">
-                        <label style="display: flex; align-items: center; gap: 8px; cursor: pointer; user-select: none; margin-bottom:10px;">
-                            <input type="checkbox" id="tradeGradeFirst" style="width: 18px; height: 18px; cursor: pointer;">
-                            <span style="font-weight: 600;">Grade written before entry</span>
-                        </label>
-                    </div>
-                </div>
-
                 <div id="planCheck"></div>
 
                 <button class="btn" onclick="logBatchTrade()">Add Trade</button>
@@ -1419,7 +1296,7 @@
         <!-- Not taken setups -->
         <div class="card">
             <h2>🚫 Not Taken Setups</h2>
-            <p style="margin-bottom: 16px; color: var(--text-secondary);">Every setup you see in the macros but skip goes here, with what it would have done. These never count as trades or touch your stats.</p>
+            <p style="margin-bottom: 16px; color: var(--text-secondary);">Every M15 setup you see in your window but skip goes here, with what it would have done. These never count as trades or touch your stats.</p>
             <div id="plan-skip-root"></div>
         </div>
 
@@ -1439,17 +1316,6 @@
         </div>
         <!-- End Overview Tab -->
         
-        <!-- Discipline Tab -->
-        <div id="discipline" class="tab-content">
-            <div class="container dsc-wrap">
-                <div class="header">
-                    <h1>🔒 Discipline</h1>
-                    <div class="subtitle" id="dsc-sub"></div>
-                </div>
-                <div id="dsc-sync"></div>
-                <div id="dsc-root"></div>
-            </div>
-        </div>
 
         <!-- Calendar Tab -->
         <div id="calendar" class="tab-content">
@@ -1513,6 +1379,7 @@
                     <div style="flex:1; min-width:250px;">
                         <label style="display:block; font-weight:600; color:#2c3e50; margin-bottom:8px;">Time Range:</label>
                         <div style="display:flex; flex-wrap:wrap; gap:6px;">
+                            <button class="filter-btn" onclick="setPerfTimeRange('m15')">Since M15 switch</button>
                             <button class="filter-btn" onclick="setPerfTimeRange('all')">Since Beginning</button>
                             <button class="filter-btn" onclick="setPerfTimeRange('today')">Today</button>
                             <button class="filter-btn active" onclick="setPerfTimeRange('week')">This Week</button>
@@ -1588,8 +1455,12 @@
                 
                 <div class="content-grid" style="margin-top: 20px;">
                     <div class="card">
-                        <h2>🕐 By Macro Window (NY)</h2>
+                        <h2>🕐 By M15 Candle (NY)</h2>
                         <div id="perf-byWindow"><div class="no-data">No trades yet</div></div>
+                    </div>
+                    <div class="card">
+                        <h2>🧩 By Setup (new model)</h2>
+                        <div id="perf-bySetup"><div class="no-data">No trades yet</div></div>
                     </div>
                     <div class="card">
                         <h2>🔢 By Trade # of the Day</h2>
@@ -1901,11 +1772,11 @@
                 <div class="card" style="margin-top: 30px;">
                     <h2>🎮 Discord Integration</h2>
                     <p style="color: var(--text-secondary); margin-bottom: 20px;">
-                        Post a message to Discord when you log a trade. Create a webhook in your Discord channel settings → Integrations → Webhooks. You can set a second webhook to post to a second channel too.
+                        Post every trade you log to one Discord channel. Create a webhook in your Discord channel settings → Integrations → Webhooks, paste its URL here and press Save. Each message is posted under the setup's name (M15 Continuation, M15 Reversal, H1 Continuation or H1 Reversal).
                     </p>
                     
                     <div style="margin-bottom:20px;">
-                        <label style="display:block; font-weight:700; margin-bottom:8px; color:var(--text-primary);">H1 Setups Webhook #1</label>
+                        <label style="display:block; font-weight:700; margin-bottom:8px; color:var(--text-primary);">Trades webhook</label>
                         <div style="display: flex; gap: 10px; align-items: flex-end;">
                             <div style="flex: 1;">
                                 <input type="text" id="discordWebhookInput" placeholder="https://discord.com/api/webhooks/..." 
@@ -1917,44 +1788,8 @@
                         <div id="discordWebhookStatus" style="margin-top:10px; font-size:0.9em;"></div>
                     </div>
 
-                    <div style="margin-bottom:20px;">
-                        <label style="display:block; font-weight:700; margin-bottom:8px; color:var(--text-primary);">H1 Setups Webhook #2 <span style="font-weight:400; color:var(--text-secondary);">(optional)</span></label>
-                        <div style="display: flex; gap: 10px; align-items: flex-end;">
-                            <div style="flex: 1;">
-                                <input type="text" id="discordWebhookInput2" placeholder="https://discord.com/api/webhooks/..." 
-                                    style="width:100%; padding:10px; border:2px solid var(--border-color); border-radius:8px; font-size:0.95em; background:var(--card-bg); color:var(--text-primary);">
-                            </div>
-                            <button onclick="saveDiscordWebhook2()" class="btn" style="width:auto; padding:10px 20px; white-space:nowrap;">Save</button>
-                            <button onclick="testDiscordWebhook2()" class="btn" style="width:auto; padding:10px 20px; background:#5865F2; white-space:nowrap;">Test</button>
-                        </div>
-                        <div id="discordWebhookStatus2" style="margin-top:10px; font-size:0.9em;"></div>
-                    </div>
 
-                    <div style="margin-bottom:20px;">
-                        <label style="display:block; font-weight:700; margin-bottom:8px; color:var(--text-primary);">M15 Setups Webhook #1</label>
-                        <div style="display: flex; gap: 10px; align-items: flex-end;">
-                            <div style="flex: 1;">
-                                <input type="text" id="discordM15WebhookInput" placeholder="https://discord.com/api/webhooks/..." 
-                                    style="width:100%; padding:10px; border:2px solid var(--border-color); border-radius:8px; font-size:0.95em; background:var(--card-bg); color:var(--text-primary);">
-                            </div>
-                            <button onclick="saveM15DiscordWebhook()" class="btn" style="width:auto; padding:10px 20px; white-space:nowrap;">Save</button>
-                            <button onclick="testM15DiscordWebhook()" class="btn" style="width:auto; padding:10px 20px; background:#5865F2; white-space:nowrap;">Test</button>
-                        </div>
-                        <div id="discordM15WebhookStatus" style="margin-top:10px; font-size:0.9em;"></div>
-                    </div>
 
-                    <div>
-                        <label style="display:block; font-weight:700; margin-bottom:8px; color:var(--text-primary);">M15 Setups Webhook #2 <span style="font-weight:400; color:var(--text-secondary);">(optional)</span></label>
-                        <div style="display: flex; gap: 10px; align-items: flex-end;">
-                            <div style="flex: 1;">
-                                <input type="text" id="discordM15WebhookInput2" placeholder="https://discord.com/api/webhooks/..." 
-                                    style="width:100%; padding:10px; border:2px solid var(--border-color); border-radius:8px; font-size:0.95em; background:var(--card-bg); color:var(--text-primary);">
-                            </div>
-                            <button onclick="saveM15DiscordWebhook2()" class="btn" style="width:auto; padding:10px 20px; white-space:nowrap;">Save</button>
-                            <button onclick="testM15DiscordWebhook2()" class="btn" style="width:auto; padding:10px 20px; background:#5865F2; white-space:nowrap;">Test</button>
-                        </div>
-                        <div id="discordM15WebhookStatus2" style="margin-top:10px; font-size:0.9em;"></div>
-                    </div>
                 </div>
                 
                 <!-- Danger Zone -->
@@ -1967,191 +1802,6 @@
                         🗑️ Clear All Trade Data
                     </button>
                 </div>
-            </div>
-        </div>
-    </div>
-
-    <!-- ═══════════════════════════════════════════ -->
-    <!-- M15 SETUPS TABS (inside main-content)      -->
-    <!-- ═══════════════════════════════════════════ -->
-
-    <!-- M15 Overview -->
-    <div id="m15-overview" class="tab-content" style="width:100%; display:none;">
-        <div style="width:100%; padding:20px; box-sizing:border-box;">
-            <div class="header">
-                <h1>⚡ M15 Setups</h1>
-                <div class="subtitle" id="m15-totalProfitLabel">Total R — This Month</div>
-                <div class="total-profit" id="m15-totalProfit">+0.00R</div>
-            </div>
-            <div class="content-grid">
-                <!-- Log Trade -->
-                <div class="card">
-                    <h2>⚡ Log M15 Trade</h2>
-                    <p style="color:var(--text-secondary); font-size:0.9em;">Win = +0.8R · Loss = -1R · BE = 0R</p>
-
-                    <div class="input-row">
-                        <div class="input-group">
-                            <label>Result</label>
-                            <select id="m15-result" onchange="m15SyncResult()">
-                                <option value="win">🟢 WIN</option>
-                                <option value="loss">🔴 LOSS</option>
-                                <option value="be_win">🟡 BE/WIN</option>
-                                <option value="be_loss">🟡 BE/LOSS</option>
-                            </select>
-                        </div>
-                        <div class="input-group">
-                            <label>Type</label>
-                            <select id="m15-type">
-                                <option value="continuation">📈 Continuation</option>
-                                <option value="reversal">🔄 Reversal</option>
-                            </select>
-                        </div>
-                    </div>
-
-                    <div class="input-row">
-                        <div class="input-group">
-                            <label>Direction</label>
-                            <select id="m15-direction">
-                                <option value="long">📈 LONG</option>
-                                <option value="short">📉 SHORT</option>
-                            </select>
-                        </div>
-                    </div>
-
-                    <div class="input-row">
-                        <div class="input-group">
-                            <label>Date</label>
-                            <input type="date" id="m15-date">
-                        </div>
-                        <div class="input-group">
-                            <label>Entry Time</label>
-                            <input type="time" id="m15-entryTime">
-                        </div>
-                    </div>
-
-                    <div class="input-row">
-                        <div class="input-group">
-                            <label>Exit Time</label>
-                            <input type="time" id="m15-exitTime">
-                        </div>
-                    </div>
-
-                    <div class="input-row">
-                        <div class="input-group">
-                            <label>Screenshot (Optional)</label>
-                            <input type="file" id="m15-screenshot" accept="image/*" style="padding:8px; border:2px solid var(--border-color); border-radius:8px; background:var(--card-bg); color:var(--text-primary); width:100%;">
-                        </div>
-                    </div>
-
-                    <button class="btn" onclick="m15LogTrade()" style="margin-top:16px;">
-                        ⚡ Add M15 Trade
-                    </button>
-                </div>
-
-                <!-- This Week -->
-                <div class="card">
-                    <h3 style="margin-top:0;">📅 This Week</h3>
-                    <div id="m15-weeklyPerformance"></div>
-                    <div id="m15-weekStats" style="margin-top:16px;"></div>
-                </div>
-            </div>
-
-            <!-- Trade History -->
-            <div class="card" style="margin-top:20px;">
-                <h2>📋 M15 Trade History</h2>
-                <div style="display:flex; gap:8px; margin-bottom:16px; flex-wrap:wrap;">
-                    <div class="filter-btn active" onclick="m15FilterTrades('all', this)">All</div>
-                    <div class="filter-btn" onclick="m15FilterTrades('system', this)">System Only</div>
-                </div>
-                <div id="m15-tradeLog"></div>
-            </div>
-        </div>
-    </div>
-
-    <!-- M15 Calendar -->
-    <div id="m15-calendar" class="tab-content" style="width:100%; display:none;">
-        <div style="width:100%; padding:20px; box-sizing:border-box;">
-            <div class="header">
-                <h1>📅 M15 Calendar</h1>
-                <div class="subtitle" id="m15-cal-monthLabel">Monthly Overview</div>
-            </div>
-            <div class="card" style="width:100%; box-sizing:border-box;">
-                <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:20px;">
-                    <button class="btn" onclick="m15CalPrev()" style="width:auto; padding:8px 20px;">‹</button>
-                    <h2 id="m15-cal-title" style="margin:0;"></h2>
-                    <button class="btn" onclick="m15CalNext()" style="width:auto; padding:8px 20px;">›</button>
-                </div>
-                <div id="m15-calGrid" style="width:100%;"></div>
-                <div id="m15-calStats" style="margin-top:20px; display:flex; gap:12px; flex-wrap:wrap;"></div>
-            </div>
-        </div>
-    </div>
-
-    <!-- M15 Performance -->
-    <div id="m15-performance" class="tab-content" style="width:100%; display:none;">
-        <div style="width:100%; padding:20px; box-sizing:border-box;">
-            <div class="header">
-                <h1>📈 M15 Performance</h1>
-                <div class="subtitle">M15 Setups Analytics</div>
-            </div>
-            <div class="card">
-                <div style="display:flex; flex-wrap:wrap; gap:8px; margin-bottom:20px;">
-                    <label style="font-weight:600; color:var(--text-primary); margin-bottom:4px; width:100%;">Time Range:</label>
-                    <button class="filter-btn" onclick="m15SetTimeRange('all', this)">Since Beginning</button>
-                    <button class="filter-btn" onclick="m15SetTimeRange('today', this)">Today</button>
-                    <button class="filter-btn active" onclick="m15SetTimeRange('week', this)">This Week</button>
-                    <button class="filter-btn" onclick="m15SetTimeRange('month', this)">This Month</button>
-                    <button class="filter-btn" onclick="m15SetTimeRange('quarter', this)">This Quarter</button>
-                    <button class="filter-btn" onclick="m15SetTimeRange('year', this)">This Year</button>
-                    <button class="filter-btn" onclick="m15SetTimeRange('custom', this)">Custom</button>
-                </div>
-                <div id="m15-perf-custom-dates" style="display:none; margin-bottom:12px; align-items:center; gap:8px; flex-wrap:wrap;">
-                    <input type="date" id="m15-perf-start" onchange="m15UpdatePerformance()" style="padding:6px 10px; border:2px solid var(--border-color); border-radius:6px; background:var(--card-bg); color:var(--text-primary); font-size:0.9em;">
-                    <span>to</span>
-                    <input type="date" id="m15-perf-end" onchange="m15UpdatePerformance()" style="padding:6px 10px; border:2px solid var(--border-color); border-radius:6px; background:var(--card-bg); color:var(--text-primary); font-size:0.9em;">
-                </div>
-
-                <!-- Stats boxes -->
-                <div class="stats-grid" style="margin-bottom:24px;">
-                    <div class="stat-box"><div class="value" id="m15-perf-trades">0</div><div class="label">Total Trades</div></div>
-                    <div class="stat-box"><div class="value" id="m15-perf-winrate">0%</div><div class="label">Win Rate</div></div>
-                    <div class="stat-box"><div class="value" id="m15-perf-totalR">+0.00R</div><div class="label">Total R</div></div>
-                    <div class="stat-box"><div class="value" id="m15-perf-winStreak" style="color:#27ae60;">0</div><div class="label">Best Win Streak</div></div>
-                    <div class="stat-box"><div class="value" id="m15-perf-lossStreak" style="color:#e74c3c;">0</div><div class="label">Worst Loss Streak</div></div>
-                </div>
-
-                <!-- By Type -->
-                <div class="content-grid">
-                    <div class="card" style="background:var(--bg-secondary);">
-                        <h3>📈 Continuation vs Reversal</h3>
-                        <div id="m15-perf-byType"></div>
-                    </div>
-                    <div class="card" style="background:var(--bg-secondary);">
-                        <h3>📉 Long vs Short</h3>
-                        <div id="m15-perf-byDir"></div>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </div>
-
-    <!-- M15 History -->
-    <div id="m15-history" class="tab-content" style="width:100%; display:none;">
-        <div style="width:100%; padding:20px; box-sizing:border-box;">
-            <div class="header">
-                <h1>📋 M15 Trade History</h1>
-                <div class="subtitle">All M15 setup entries</div>
-            </div>
-            <div class="card">
-                <div style="display:flex; gap:8px; margin-bottom:16px; flex-wrap:wrap;" id="m15-history-filters">
-                    <div class="filter-btn active" onclick="m15SetHistoryFilter('all', this)">All</div>
-                    <div class="filter-btn" onclick="m15SetHistoryFilter('win', this)">Wins</div>
-                    <div class="filter-btn" onclick="m15SetHistoryFilter('loss', this)">Losses</div>
-                    <div class="filter-btn" onclick="m15SetHistoryFilter('be', this)">BE</div>
-                    <div class="filter-btn" onclick="m15SetHistoryFilter('continuation', this)">Continuation</div>
-                    <div class="filter-btn" onclick="m15SetHistoryFilter('reversal', this)">Reversal</div>
-                </div>
-                <div id="m15-historyContent"></div>
             </div>
         </div>
     </div>
@@ -3132,7 +2782,6 @@
             activeTab.style.display = 'block';
             event.target.closest('.nav-item').classList.add('active');
             if (tabName === 'settings') renderSettingsPage();
-            if (tabName === 'discipline') dscRender();
             if (tabName === 'payouts') renderPayoutsTab();
             if (tabName === 'trade-history') renderTradeHistory();
             if (tabName === 'calendar') {
@@ -3142,11 +2791,6 @@
             if (tabName === 'performance') {
                 updatePerformanceTab();
             }
-            // M15 tabs
-            if (tabName === 'm15-calendar') m15RenderCalendar();
-            if (tabName === 'm15-performance') m15UpdatePerformance();
-            if (tabName === 'm15-history') m15RenderHistory();
-            if (tabName === 'm15-overview') m15UpdateDisplay();
         }
         
         // Account configurations - load from localStorage or use defaults
@@ -4127,10 +3771,6 @@
             if (webhookInput) webhookInput.value = localStorage.getItem('discordWebhookUrl') || '';
             const webhookInput2 = document.getElementById('discordWebhookInput2');
             if (webhookInput2) webhookInput2.value = localStorage.getItem('discordWebhookUrl2') || '';
-            const m15WebhookInput = document.getElementById('discordM15WebhookInput');
-            if (m15WebhookInput) m15WebhookInput.value = localStorage.getItem('discordM15WebhookUrl') || '';
-            const m15WebhookInput2 = document.getElementById('discordM15WebhookInput2');
-            if (m15WebhookInput2) m15WebhookInput2.value = localStorage.getItem('discordM15WebhookUrl2') || '';
         }
         
         // ── END SETTINGS FUNCTIONS ──────────────────────────────────
@@ -4142,14 +3782,32 @@
             if (SYMBOLS.includes(current)) select.value = current;
         }
         
+        // v7: M15 model setups. Old H1 models stay for history but are hidden from Log Trade.
+        function ensureM15Models() {
+            let changed = false;
+            if (!MODELS.m15_cont) { MODELS.m15_cont = { name: 'M15 Continuation', description: 'Mentor M15 model' }; changed = true; }
+            if (!MODELS.m15_rev) { MODELS.m15_rev = { name: 'M15 Reversal', description: 'Mentor M15 model' }; changed = true; }
+            if (!MODELS.h1_cont) { MODELS.h1_cont = { name: 'H1 Continuation', description: 'Mentor model, H1 setup' }; changed = true; }
+            if (!MODELS.h1_rev) { MODELS.h1_rev = { name: 'H1 Reversal', description: 'Mentor model, H1 setup' }; changed = true; }
+            ['model1', 'model2', 'model3', 'model4'].forEach(id => {
+                const m = MODELS[id];
+                if (!m) return;
+                if (/ \(old H1\)$/.test(m.name)) { m.name = m.name.replace(/ \(old H1\)$/, ' (old model)'); changed = true; }
+                if (!m.retired && !m.m15Seen) { m.retired = true; m.m15Seen = true; if (!/old model/i.test(m.name)) m.name = m.name + ' (old model)'; changed = true; }
+            });
+            if (changed) { try { localStorage.setItem('propModels', JSON.stringify(MODELS)); } catch (e) {} }
+        }
         function generateModelOptions() {
+            ensureM15Models();
             const select = document.getElementById('tradeModel');
             const current = select.value;
-            select.innerHTML = Object.keys(MODELS).map(id => 
+            const ids = Object.keys(MODELS).filter(id => !MODELS[id].retired);
+            select.innerHTML = ids.map(id => 
                 `<option value="${id}">${MODELS[id].name}</option>`
             ).join('');
             // Restore selection if still valid
-            if (MODELS[current]) select.value = current;
+            if (ids.includes(current)) select.value = current;
+            else if (MODELS.m15_cont) select.value = 'm15_cont';
         }
         
         function generateAccountOptions() {
@@ -4260,6 +3918,12 @@
             updateResultHint();
         }
         
+        // New model: fixed outcomes. Win +0.8R, loss -1R, BE 0R.
+        function m15RFromResult(resultId, rId) {
+            const res = document.getElementById(resultId), r = document.getElementById(rId);
+            if (!res || !r) return;
+            r.value = res.value === 'win' ? '0.8' : res.value === 'loss' ? '-1' : '0';
+        }
         function updateResultHint() {
             const result = document.getElementById('tradeResult').value;
             const hint = document.getElementById('resultHint');
@@ -4271,7 +3935,7 @@
                 hint.innerHTML = '💡 BE/LOSS: Went BE initially, eventually lost. P&L recorded but NOT counted in win rate.';
                 hint.style.color = '#f39c12';
             } else {
-                hint.innerHTML = '💡 Risk is auto-calculated as 1:1 RR (Risk = |P&L|)';
+                hint.innerHTML = '💡 Win +0.8R · Loss -1R · BE 0R';
                 hint.style.color = '#7f8c8d';
             }
         }
@@ -4349,6 +4013,8 @@
                     excludeFromStats: excludeFromStats,
                     riskDollar: (function () { const el = document.getElementById('tradeRiskDollar'); const v = el ? parseFloat(el.value) : NaN; return v > 0 ? v : null; })(),
                     gradeBeforeEntry: (function () { const el = document.getElementById('tradeGradeFirst'); return el ? el.checked : undefined; })(),
+                    checks: (typeof m15ReadChecks === 'function') ? m15ReadChecks() : undefined,
+                    m15Candle: (typeof m15CandleOf === 'function') ? m15CandleOf(entryTime) : undefined,
                     timestamp: new Date().toISOString()
                 };
 
@@ -4366,7 +4032,8 @@
                 postTradeToDiscord(trade);
 
                 // Clear inputs
-                document.getElementById('tradeRValue').selectedIndex = 0;
+                document.getElementById('tradeRValue').value = '0.8';
+                document.querySelectorAll('#m15ChecklistForm input[type=checkbox]').forEach(cb => { cb.checked = false; });
                 document.getElementById('tradeNote').value = '';
                 document.getElementById('tradeScreenshot').value = '';
                 document.getElementById('excludeFromStats').checked = false;
@@ -4376,7 +4043,7 @@
                 document.getElementById('tradeResult').value = 'win';
                 document.getElementById('tradeDirection').value = 'long';
                 document.getElementById('tradeRiskSize').value = '1';
-                document.getElementById('tradeModel').value = 'model1';
+                document.getElementById('tradeModel').value = MODELS.m15_cont ? 'm15_cont' : Object.keys(MODELS)[0];
                 document.getElementById('tradeGrade').value = 'A';
                 document.getElementById('excludeFromStats').checked = false;
                 if (document.getElementById('tradeGradeFirst')) document.getElementById('tradeGradeFirst').checked = false;
@@ -4462,7 +4129,7 @@
                             </div>
                             <div class="input-group">
                                 <label>Result</label>
-                                <select id="edit-result">
+                                <select id="edit-result" onchange="m15RFromResult('edit-result', 'edit-rValue')">
                                     <option value="win" ${trade.result === 'win' ? 'selected' : ''}>Win</option>
                                     <option value="loss" ${trade.result === 'loss' ? 'selected' : ''}>Loss</option>
                                     <option value="be_win" ${trade.result === 'be_win' ? 'selected' : ''}>BE (counted as win)</option>
@@ -4505,13 +4172,7 @@
                             </div>
                             <div class="input-group">
                                 <label>R Value</label>
-                                <select id="edit-rValue">
-                                    <option value="1" ${trade.rValue === 1 ? 'selected' : ''}>+1R (Win)</option>
-                                    <option value="-1" ${trade.rValue === -1 ? 'selected' : ''}>-1R (Loss)</option>
-                                    <option value="0.5" ${trade.rValue === 0.5 ? 'selected' : ''}>+0.5R (Half Win)</option>
-                                    <option value="-0.5" ${trade.rValue === -0.5 ? 'selected' : ''}>-0.5R (Half Loss)</option>
-                                    <option value="0" ${trade.rValue === 0 ? 'selected' : ''}>0R (BE)</option>
-                                </select>
+                                <input type="number" id="edit-rValue" step="0.05" value="${trade.rValue != null ? trade.rValue : 0}">
                                 <input type="hidden" id="edit-riskSize" value="${trade.rValue !== undefined && Math.abs(trade.rValue) === 0.5 ? '0.5' : '1'}">
                                 <input type="hidden" id="edit-pnl" value="${trade.pnl || 0}">
                             </div>
@@ -4613,6 +4274,7 @@
             const model = document.getElementById('edit-model').value;
             const grade = document.getElementById('edit-grade').value;
             const rValue = parseFloat(document.getElementById('edit-rValue').value);
+            if (isNaN(rValue)) { alert('Enter the R value'); return; }
             const riskSize = Math.abs(rValue) === 0.5 ? 0.5 : 1;
             const date = document.getElementById('edit-date').value;
             const entryTime = document.getElementById('edit-entryTime').value;
@@ -4719,7 +4381,7 @@
                 await postDiscordMessage(url, {
                     embeds: [{
                         title: '✅ R Journal Connected',
-                        description: 'Your Discord integration is working! Trade notifications will appear here.',
+                        description: 'Your Discord integration is working! Each trade will be posted here under its setup name: M15 Continuation, M15 Reversal, H1 Continuation or H1 Reversal.',
                         color: 0x27ae60,
                         footer: { text: 'R Journal' }
                     }]
@@ -4745,7 +4407,7 @@
                 await postDiscordMessage(url, {
                     embeds: [{
                         title: '✅ R Journal Connected',
-                        description: 'Your Discord integration is working! Trade notifications will appear here.',
+                        description: 'Your Discord integration is working! Each trade will be posted here under its setup name: M15 Continuation, M15 Reversal, H1 Continuation or H1 Reversal.',
                         color: 0x27ae60,
                         footer: { text: 'R Journal' }
                     }]
@@ -4769,7 +4431,7 @@
         }
         
         async function postTradeToDiscord(trade) {
-            const urls = [localStorage.getItem('discordWebhookUrl'), localStorage.getItem('discordWebhookUrl2')].filter(Boolean);
+            const urls = [localStorage.getItem('discordWebhookUrl')].filter(Boolean);
             if (!urls.length) return;
             
             const resultEmoji = trade.result === 'win' ? '🟢' : trade.result === 'loss' ? '🔴' : '🟡';
@@ -4784,15 +4446,17 @@
             const fields = [
                 { name: 'Symbol', value: `${trade.symbol} ${dirEmoji} ${trade.direction.toUpperCase()}`, inline: true },
                 { name: 'Result', value: `${resultEmoji} ${resultLabel} **${rDisplay}**`, inline: true },
-                { name: 'Model', value: modelName, inline: true },
+                { name: 'Setup', value: modelName, inline: true },
                 { name: 'Grade', value: gradeLabel, inline: true },
             ];
             if (trade.entryTime) fields.push({ name: 'Time', value: `${trade.entryTime}${trade.exitTime ? ' → ' + trade.exitTime : ''}${duration ? ' (' + duration + ')' : ''}`, inline: true });
             if (trade.note) fields.push({ name: 'Note', value: trade.note, inline: false });
             
+            // The message is posted under the setup's name (M15/H1 Continuation/Reversal)
             const payload = {
+                username: String(modelName || 'R Journal').slice(0, 80),
                 embeds: [{
-                    title: `📊 Trade Logged — ${trade.date}`,
+                    title: `${modelName} · ${trade.direction.toUpperCase()} · ${resultLabel} ${rDisplay} — ${trade.date}`,
                     color: color,
                     fields: fields,
                     footer: { text: 'R Journal' },
@@ -5152,7 +4816,10 @@
                 const today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
                 
                 let startDate;
-                if (perfTimeRange === 'today') {
+                if (perfTimeRange === 'm15') {
+                    const from = (window.planSettings && window.planSettings.m15From) || '2026-12-07';
+                    return filtered.filter(t => t.date >= from);
+                } else if (perfTimeRange === 'today') {
                     startDate = today;
                 } else if (perfTimeRange === 'week') {
                     const day = today.getDay();
@@ -5190,7 +4857,7 @@
                 ['perf-totalTrades','perf-winRate','perf-totalR','perf-winStreak','perf-lossStreak'].forEach(id => {
                     document.getElementById(id).textContent = '-';
                 });
-                ['perf-byModel','perf-byGrade','perf-byDirection','perf-discipline','perf-beTrades','perf-byWindow','perf-byTradeNum','perf-byPrev'].forEach(id => {
+                ['perf-byModel','perf-byGrade','perf-byDirection','perf-discipline','perf-beTrades','perf-byWindow','perf-bySetup','perf-byTradeNum','perf-byPrev'].forEach(id => {
                     const el = document.getElementById(id); if (el) el.innerHTML = '<div class="no-data">No trades yet</div>';
                 });
                 return;
@@ -6355,1527 +6022,8 @@
 
         updateDisplay();
     </script>
-    <script>
-    // ═══════════════════════════════════════════════════════
-    // M15 SETUPS JOURNAL
-    // Separate Drive file: r_trading_journal_m15.json
-    // Win = +0.8R, Loss = -1R, BE = 0R
-    // Fields: date, entryTime, exitTime, direction, result, type
-    // ═══════════════════════════════════════════════════════
-
-    let m15Trades = JSON.parse(localStorage.getItem('m15Trades') || '[]');
-
-    // localStorage has limited quota — strip screenshots before saving locally.
-    // Full data (with screenshots) still goes to Drive via m15SaveToDrive.
-    function saveM15ToLocalStorage() {
-        try {
-            const withoutScreenshots = m15Trades.map(t => {
-                if (t.screenshot) {
-                    const { screenshot, ...rest } = t;
-                    return rest;
-                }
-                return t;
-            });
-            localStorage.setItem('m15Trades', JSON.stringify(withoutScreenshots));
-        } catch (e) {
-            console.warn('M15 localStorage save failed (non-fatal, Drive still has full data):', e.message);
-        }
-    }
-    let m15TimeRange = 'week';
-    let m15HistoryFilter = 'all';
-    let m15CalMonth = new Date().getMonth();
-    let m15CalYear = new Date().getFullYear();
-    let m15DriveFileId = null;
-    const M15_FILENAME = 'r_trading_journal_m15.json';
-    const M15_WIN_R = 0.8;
-    const M15_LOSS_R = -1.0;
-    const M15_BE_R = 0;
-
-    function m15GetR(result) {
-        if (result === 'win') return M15_WIN_R;
-        if (result === 'loss') return M15_LOSS_R;
-        return M15_BE_R;
-    }
-
-    // ── Init ──────────────────────────────────────────────
-    function m15Init() {
-        const now = new Date();
-        document.getElementById('m15-date').valueAsDate = now;
-        document.getElementById('m15-entryTime').value = now.toTimeString().slice(0,5);
-        document.getElementById('m15-exitTime').value = now.toTimeString().slice(0,5);
-        m15UpdateDisplay();
-        m15WaitForDriveThenLoad();
-    }
-
-    function m15WaitForDriveThenLoad(attempts) {
-        attempts = attempts || 0;
-        // Wait for H1's Drive auth to be ready (driveHasLoaded true, or Drive sync disabled)
-        if (!useDriveSync || driveHasLoaded || attempts > 40) {
-            m15LoadFromDrive();
-            return;
-        }
-        setTimeout(() => m15WaitForDriveThenLoad(attempts + 1), 250);
-    }
-
-    function m15SyncResult() {
-        // Auto-set nothing — result is explicit
-    }
-
-    // ── Drive Sync ────────────────────────────────────────
-    async function m15LoadFromDrive() {
-        if (!useDriveSync || !accessToken) return;
-        try {
-            const search = await gapi.client.drive.files.list({
-                q: `name='${M15_FILENAME}' and trashed=false`,
-                fields: 'files(id,name,size,modifiedTime)',
-                orderBy: 'modifiedTime desc',
-                spaces: 'drive'
-            });
-            const files = search.result.files;
-            if (!files || files.length === 0) { m15UpdateDisplay(); return; }
-            const file = files[0];
-            m15DriveFileId = file.id;
-            const resp = await gapi.client.drive.files.get({ fileId: file.id, alt: 'media' });
-            const data = resp.result;
-            if (data && data.trades) {
-                m15Trades = data.trades;
-                saveM15ToLocalStorage();
-            }
-            m15UpdateDisplay();
-            console.log('✅ M15 data loaded from Drive');
-        } catch(e) {
-            console.warn('M15 Drive load error:', e);
-            m15UpdateDisplay();
-        }
-    }
-
-    async function m15SaveToDrive() {
-        if (!useDriveSync || !accessToken || !driveHasLoaded) return;
-        const data = { trades: m15Trades, lastUpdated: new Date().toISOString() };
-        const body = JSON.stringify(data);
-        try {
-            // If we don't have a file id yet, search for an existing file first
-            // to avoid creating duplicate M15 files in Drive
-            if (!m15DriveFileId) {
-                const search = await gapi.client.drive.files.list({
-                    q: `name='${M15_FILENAME}' and trashed=false`,
-                    fields: 'files(id,name,modifiedTime)',
-                    orderBy: 'modifiedTime desc',
-                    spaces: 'drive'
-                });
-                if (search.result.files && search.result.files.length > 0) {
-                    m15DriveFileId = search.result.files[0].id;
-                }
-            }
-
-            if (m15DriveFileId) {
-                await fetch(`https://www.googleapis.com/upload/drive/v3/files/${m15DriveFileId}?uploadType=media`, {
-                    method: 'PATCH',
-                    headers: { 'Authorization': `Bearer ${accessToken}`, 'Content-Type': 'application/json' },
-                    body
-                });
-            } else {
-                const meta = await fetch('https://www.googleapis.com/drive/v3/files', {
-                    method: 'POST',
-                    headers: { 'Authorization': `Bearer ${accessToken}`, 'Content-Type': 'application/json' },
-                    body: JSON.stringify({ name: M15_FILENAME, mimeType: 'application/json' })
-                }).then(r => r.json());
-                m15DriveFileId = meta.id;
-                await fetch(`https://www.googleapis.com/upload/drive/v3/files/${m15DriveFileId}?uploadType=media`, {
-                    method: 'PATCH',
-                    headers: { 'Authorization': `Bearer ${accessToken}`, 'Content-Type': 'application/json' },
-                    body
-                });
-            }
-            saveM15ToLocalStorage();
-            console.log('✅ M15 saved to Drive');
-        } catch(e) {
-            console.warn('M15 Drive save error:', e);
-        }
-    }
-
-    function m15ScheduleSave() {
-        clearTimeout(window.m15SyncTimeout);
-        window.m15SyncTimeout = setTimeout(m15SaveToDrive, 1500);
-        if (useDriveSync && accessToken && driveHasLoaded) {
-            showSavingOverlay();
-            setTimeout(hideSavingOverlay, 2000);
-        } else {
-            // Always persist to localStorage even if Drive isn't ready
-            saveM15ToLocalStorage();
-        }
-    }
-
-    // ── Log Trade ─────────────────────────────────────────
-    function m15LogTrade() {
-        const result = document.getElementById('m15-result').value;
-        const type = document.getElementById('m15-type').value;
-        const direction = document.getElementById('m15-direction').value;
-        const date = document.getElementById('m15-date').value;
-        const entryTime = document.getElementById('m15-entryTime').value;
-        const exitTime = document.getElementById('m15-exitTime').value;
-
-        const screenshotFile = document.getElementById('m15-screenshot').files[0];
-
-        if (!date || !entryTime || !exitTime) {
-            alert('Please fill in date and times.');
-            return;
-        }
-
-        const processScreenshot = screenshotFile ? new Promise((res, rej) => {
-            const reader = new FileReader();
-            reader.onload = e => res(e.target.result);
-            reader.onerror = () => rej(new Error('Failed to read screenshot'));
-            reader.readAsDataURL(screenshotFile);
-        }) : Promise.resolve(null);
-
-        processScreenshot.then(screenshotData => {
-        try {
-        const trade = {
-            id: Date.now(),
-            date, entryTime, exitTime,
-            direction, result, type,
-            rValue: m15GetR(result),
-            screenshot: screenshotData || null
-        };
-
-        m15Trades.unshift(trade);
-        saveM15ToLocalStorage();
-        m15ScheduleSave();
-        m15PostToDiscord(trade);
-        m15UpdateDisplay();
-
-        // Reset form
-        document.getElementById('m15-result').value = 'win';
-        document.getElementById('m15-screenshot').value = '';
-        const now = new Date();
-        document.getElementById('m15-entryTime').value = now.toTimeString().slice(0,5);
-        document.getElementById('m15-exitTime').value = now.toTimeString().slice(0,5);
-        } catch(e) { console.error('m15LogTrade error:', e); alert('Error: ' + e.message); }
-        });
-    }
-
-    function m15DeleteTrade(id) {
-        if (!confirm('Delete this M15 trade?')) return;
-        m15Trades = m15Trades.filter(t => t.id !== id);
-        m15ScheduleSave();
-        m15UpdateDisplay();
-        if (document.getElementById('m15-history').classList.contains('active')) m15RenderHistory();
-        if (document.getElementById('m15-performance').classList.contains('active')) m15UpdatePerformance();
-    }
-
-    // ── Display ───────────────────────────────────────────
-    function m15UpdateDisplay() {
-        m15RenderOverviewStats();
-        m15RenderWeeklyBoxes();
-        m15RenderTradeLog();
-        if (document.getElementById('m15-calendar').classList.contains('active')) m15RenderCalendar();
-        if (document.getElementById('m15-performance').classList.contains('active')) m15UpdatePerformance();
-        if (document.getElementById('m15-history').classList.contains('active')) m15RenderHistory();
-    }
-
-    function m15RenderOverviewStats() {
-        const now = new Date();
-        const monthStr = `${now.getFullYear()}-${String(now.getMonth()+1).padStart(2,'0')}`;
-        const monthTrades = m15Trades.filter(t => (t.date||'').startsWith(monthStr));
-        const totalR = monthTrades.filter(t => t.result !== 'be_win' && t.result !== 'be_loss').reduce((s,t) => s+(t.rValue||0), 0);
-        const el = document.getElementById('m15-totalProfit');
-        if (el) {
-            el.textContent = (totalR >= 0 ? '+' : '') + totalR.toFixed(2) + 'R';
-            el.style.color = totalR > 0 ? '#2ecc71' : totalR < 0 ? '#e74c3c' : 'var(--text-primary)';
-        }
-        const lbl = document.getElementById('m15-totalProfitLabel');
-        if (lbl) lbl.textContent = `Total R — ${now.toLocaleString('default', {month:'long'})}`;
-    }
-
-    function m15RenderWeeklyBoxes() {
-        const container = document.getElementById('m15-weeklyPerformance');
-        const statsContainer = document.getElementById('m15-weekStats');
-        if (!container) return;
-
-        const now = new Date();
-        const days = ['Mon','Tue','Wed','Thu','Fri'];
-        const weekDates = [];
-        const day = now.getDay() || 7;
-        for (let i = 1; i <= 5; i++) {
-            const d = new Date(now);
-            d.setDate(now.getDate() - day + i);
-            weekDates.push(d);
-        }
-
-        const RESULT_COLORS = {win:'#27ae60', loss:'#e74c3c', be_win:'#f39c12', be_loss:'#f39c12'};
-
-        let html = '<div style="display:grid; grid-template-columns:repeat(5,1fr); gap:8px; margin-bottom:12px;">';
-        let weekR = 0, weekWins = 0, weekLosses = 0, weekBE = 0, weekBELoss = 0, tradedDays = 0;
-
-        weekDates.forEach((d, i) => {
-            const dateStr = `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
-            const dayTrades = m15Trades.filter(t => t.date === dateStr);
-            const dayR = dayTrades.filter(t => t.result !== 'be_win' && t.result !== 'be_loss').reduce((s,t) => s+(t.rValue||0), 0);
-            const isToday = d.toDateString() === now.toDateString();
-            const hasTrades = dayTrades.length > 0;
-
-            if (hasTrades) { tradedDays++; weekR += dayR; }
-            dayTrades.forEach(t => {
-                if (t.result === 'win') weekWins++;
-                else if (t.result === 'loss') weekLosses++;
-                else if (t.result === 'be_win') weekBE++;
-                else if (t.result === 'be_loss') weekBELoss++;
-            });
-
-            const bg = !hasTrades ? 'var(--card-bg)' : dayR > 0 ? '#d4edda' : dayR < 0 ? '#f8d7da' : '#fff3cd';
-            const border = isToday ? '2px solid #3498db' : '1px solid var(--border-color)';
-            const rColor = dayR > 0 ? '#27ae60' : dayR < 0 ? '#e74c3c' : '#f39c12';
-
-            html += `<div style="background:${bg}; border:${border}; border-radius:10px; padding:10px; text-align:center; min-height:70px;">
-                <div style="font-size:0.8em; color:var(--text-secondary);">${days[i]}</div>
-                <div style="font-size:0.75em; color:var(--text-secondary);">${d.getDate()}/${d.getMonth()+1}</div>
-                ${hasTrades ? `<div style="font-weight:700; color:${rColor}; margin-top:4px;">${dayR >= 0 ? '+' : ''}${dayR.toFixed(2)}R</div>
-                <div style="font-size:0.75em; color:var(--text-secondary);">${dayTrades.length} trade${dayTrades.length !== 1 ? 's' : ''}</div>` 
-                : `<div style="color:var(--text-secondary); margin-top:8px; font-size:0.85em;">–</div>`}
-            </div>`;
-        });
-        html += '</div>';
-        html += `<div style="display:flex; justify-content:space-between; padding:8px 12px; background:var(--bg-secondary); border-radius:8px; font-size:0.9em;">
-            <span style="color:var(--text-secondary);">Week Total</span>
-            <span style="font-weight:700; color:${weekR>0?'#27ae60':weekR<0?'#e74c3c':'#f39c12'};">${weekR>=0?'+':''}${weekR.toFixed(2)}R</span>
-            <span style="color:var(--text-secondary);">${tradedDays} day${tradedDays!==1?'s':''} traded</span>
-        </div>`;
-
-        container.innerHTML = html;
-
-        // Week stats row
-        const wl = weekWins + weekLosses;
-        const wr = wl > 0 ? Math.round(weekWins / wl * 100) : 0;
-        const streak = m15GetCurrentStreak();
-        if (statsContainer) statsContainer.innerHTML = `
-            <div style="font-weight:700; margin-bottom:8px; font-size:0.95em;">Current Week Stats</div>
-            <div style="display:flex; gap:8px; flex-wrap:wrap;">
-                ${[
-                    ['Wins', weekWins, '#27ae60'],
-                    ['Losses', weekLosses, '#e74c3c'],
-                    ['BE/Win', weekBE, '#f39c12'],
-                    ['BE/Loss', weekBELoss, '#f39c12'],
-                    ['Win Rate', wr+'%', wr>=60?'#27ae60':wr>=45?'#f39c12':'#e74c3c'],
-                    ['Total R', (weekR>=0?'+':'')+weekR.toFixed(2)+'R', weekR>0?'#27ae60':weekR<0?'#e74c3c':'#f39c12'],
-                    [streak.label, streak.count, streak.color],
-                ].map(([l,v,c]) => `<div style="flex:1; min-width:70px; text-align:center; padding:10px 6px; background:var(--card-bg); border-radius:8px; border:1px solid var(--border-color);">
-                    <div style="font-weight:700; font-size:1.1em; color:${c};">${v}</div>
-                    <div style="font-size:0.75em; color:var(--text-secondary);">${l}</div>
-                </div>`).join('')}
-            </div>`;
-    }
-
-    function m15GetCurrentStreak() {
-        const sorted = [...m15Trades].sort((a,b) => (b.date+b.entryTime).localeCompare(a.date+a.entryTime));
-        const wl = sorted.filter(t => t.result === 'win' || t.result === 'loss');
-        if (!wl.length) return {label:'STREAK', count:0, color:'var(--text-secondary)'};
-        let count = 0;
-        const first = wl[0].result;
-        for (const t of wl) {
-            if (t.result !== first) break;
-            count++;
-        }
-        return first === 'win'
-            ? {label:'🔥 WIN STREAK', count, color:'#27ae60'}
-            : {label:'❄️ LOSS STREAK', count, color:'#e74c3c'};
-    }
-
-    function m15RenderTradeLog() {
-        const el = document.getElementById('m15-tradeLog');
-        if (!el) return;
-        const display = m15Trades.slice(0, 20);
-        if (!display.length) { el.innerHTML = '<div class="no-data">No M15 trades yet</div>'; return; }
-        el.innerHTML = display.map(t => m15TradeCard(t)).join('');
-        setTimeout(m15LoadScreenshots, 50);
-    }
-
-    function m15TradeCard(t) {
-        const RESULT_BG = {win:'#d4edda', loss:'#f8d7da', be_win:'#fff3cd', be_loss:'#fff3cd'};
-        const RESULT_FG = {win:'#27ae60', loss:'#e74c3c', be_win:'#f39c12', be_loss:'#f39c12'};
-        const RESULT_LABELS = {win:'WIN', loss:'LOSS', be_win:'BE/WIN', be_loss:'BE/LOSS'};
-        const bg = RESULT_BG[t.result] || 'var(--card-bg)';
-        const fg = RESULT_FG[t.result] || 'var(--text-primary)';
-        const dir = t.direction === 'long' ? '📈 LONG' : '📉 SHORT';
-        const type = t.type === 'continuation' ? '📈 Continuation' : '🔄 Reversal';
-        const rv = t.rValue || 0;
-        const rStr = (rv >= 0 ? '+' : '') + rv.toFixed(2) + 'R';
-        const dur = t.entryTime && t.exitTime ? m15Duration(t.entryTime, t.exitTime) : '';
-        return `<div style="background:${bg}; border-left:4px solid ${fg}; border-radius:8px; padding:12px 16px; margin-bottom:8px; display:flex; justify-content:space-between; align-items:center;">
-            <div style="flex:1;">
-                <div style="display:flex; gap:8px; align-items:center; margin-bottom:4px;">
-                    <span style="font-weight:700; color:${fg};">${RESULT_LABELS[t.result]||t.result}</span>
-                    <span style="font-size:0.85em; color:var(--text-secondary);">${dir}</span>
-                    <span style="font-size:0.85em; color:var(--text-secondary);">${type}</span>
-                </div>
-                <div style="font-size:0.8em; color:var(--text-secondary);">
-                    ${t.date} · ${t.entryTime}→${t.exitTime}${dur?' ('+dur+')':''}
-                </div>
-            </div>
-            <div style="display:flex; align-items:center; gap:12px;">
-                ${t.screenshot ? `<img data-m15id="${t.id}" onclick="m15ViewScreenshot(${t.id})" style="width:60px; height:60px; object-fit:cover; border-radius:6px; cursor:pointer; border:2px solid ${fg};" alt="screenshot">` : ''}
-                <span style="font-weight:700; font-size:1.1em; color:${fg};">${rStr}</span>
-                <button onclick="m15DeleteTrade(${t.id})" style="background:#e74c3c; color:white; border:none; border-radius:6px; padding:4px 10px; cursor:pointer; font-size:0.8em;">Delete</button>
-            </div>
-        </div>`;
-    }
-
-    function m15ViewScreenshot(id) {
-        const trade = m15Trades.find(t => t.id === id);
-        if (trade && trade.screenshot) openImageModal(trade.screenshot);
-    }
-
-    function m15LoadScreenshots() {
-        document.querySelectorAll('img[data-m15id]').forEach(img => {
-            const id = parseInt(img.getAttribute('data-m15id'));
-            const trade = m15Trades.find(t => t.id === id);
-            if (trade && trade.screenshot) img.src = trade.screenshot;
-        });
-    }
-
-    function m15Duration(entry, exit) {
-        try {
-            const [eh,em] = entry.split(':').map(Number);
-            const [xh,xm] = exit.split(':').map(Number);
-            const mins = (xh*60+xm) - (eh*60+em);
-            if (mins <= 0) return '';
-            return mins < 60 ? `${mins}m` : `${Math.floor(mins/60)}h${mins%60?mins%60+'m':''}`;
-        } catch(e) { return ''; }
-    }
-
-    // ── Calendar ──────────────────────────────────────────
-    function m15CalPrev() { m15CalMonth--; if (m15CalMonth < 0) { m15CalMonth = 11; m15CalYear--; } m15RenderCalendar(); }
-    function m15CalNext() { m15CalMonth++; if (m15CalMonth > 11) { m15CalMonth = 0; m15CalYear++; } m15RenderCalendar(); }
-
-    function m15RenderCalendar() {
-        const MONTHS = ['January','February','March','April','May','June','July','August','September','October','November','December'];
-        const title = `${MONTHS[m15CalMonth]} ${m15CalYear}`;
-        document.getElementById('m15-cal-title').textContent = title;
-        document.getElementById('m15-cal-monthLabel').textContent = title;
-
-        const firstDay = new Date(m15CalYear, m15CalMonth, 1).getDay();
-        const offset = firstDay === 0 ? 6 : firstDay - 1;
-        const daysInMonth = new Date(m15CalYear, m15CalMonth+1, 0).getDate();
-        const today = new Date();
-
-        const monthTrades = m15Trades.filter(t => {
-            const mk = (t.date||'').slice(0,7);
-            return mk === `${m15CalYear}-${String(m15CalMonth+1).padStart(2,'0')}`;
-        });
-
-        let html = '<div style="display:grid; grid-template-columns:repeat(7,1fr); gap:4px;">';
-        ['Mon','Tue','Wed','Thu','Fri','Sat','Sun'].forEach(d => {
-            html += `<div style="text-align:center; font-weight:700; font-size:0.8em; color:var(--text-secondary); padding:4px;">${d}</div>`;
-        });
-        for (let i = 0; i < offset; i++) html += '<div></div>';
-        for (let d = 1; d <= daysInMonth; d++) {
-            const dateStr = `${m15CalYear}-${String(m15CalMonth+1).padStart(2,'0')}-${String(d).padStart(2,'0')}`;
-            const dayTrades = monthTrades.filter(t => t.date === dateStr);
-            const dayR = dayTrades.filter(t => t.result !== 'be_win' && t.result !== 'be_loss').reduce((s,t) => s+(t.rValue||0), 0);
-            const isToday = today.getDate()===d && today.getMonth()===m15CalMonth && today.getFullYear()===m15CalYear;
-            const bg = !dayTrades.length ? 'var(--card-bg)' : dayR > 0 ? '#d4edda' : dayR < 0 ? '#f8d7da' : '#fff3cd';
-            const rColor = dayR > 0 ? '#27ae60' : dayR < 0 ? '#e74c3c' : '#f39c12';
-            html += `<div style="background:${bg}; border:${isToday?'2px solid #3498db':'1px solid var(--border-color)'}; border-radius:8px; padding:6px; min-height:60px; text-align:center;">
-                <div style="font-size:0.8em; color:var(--text-secondary);">${d}</div>
-                ${dayTrades.length ? `<div style="font-weight:700; font-size:0.85em; color:${rColor};">${dayR>=0?'+':''}${dayR.toFixed(2)}R</div>
-                <div style="font-size:0.7em; color:var(--text-secondary);">${dayTrades.length}t</div>` : ''}
-            </div>`;
-        }
-        html += '</div>';
-        document.getElementById('m15-calGrid').innerHTML = html;
-
-        // Month stats
-        const wins = monthTrades.filter(t=>t.result==='win').length;
-        const losses = monthTrades.filter(t=>t.result==='loss').length;
-        const be = monthTrades.filter(t=>t.result==='be_win'||t.result==='be_loss').length;
-        const totalR = monthTrades.filter(t=>t.result!=='be_win'&&t.result!=='be_loss').reduce((s,t)=>s+(t.rValue||0),0);
-        const wl = wins+losses;
-        const wr = wl>0?Math.round(wins/wl*100):0;
-        document.getElementById('m15-calStats').innerHTML = [
-            ['Total R', (totalR>=0?'+':'')+totalR.toFixed(2)+'R', totalR>0?'#27ae60':totalR<0?'#e74c3c':'#f39c12'],
-            ['Trades', monthTrades.length, 'var(--text-primary)'],
-            ['Win Rate', wr+'%', wr>=60?'#27ae60':wr>=45?'#f39c12':'#e74c3c'],
-            ['Green Days', monthTrades.reduce((days,t)=>{ const d=t.date; if(!days.dates) days.dates={}; if(!days.dates[d]) days.dates[d]=0; days.dates[d]+=(t.rValue||0); return days; },{dates:{}}) && Object.values(Object.fromEntries(Object.entries(monthTrades.reduce((acc,t)=>{if(!acc[t.date])acc[t.date]=0;acc[t.date]+=(t.result!=='be_win'&&t.result!=='be_loss'?t.rValue||0:0);return acc;},{}))).filter(v=>v>0)).length, '#27ae60'],
-        ].map(([l,v,c]) => `<div style="flex:1; min-width:100px; text-align:center; padding:12px; background:var(--card-bg); border-radius:8px; border:1px solid var(--border-color);">
-            <div style="font-weight:700; font-size:1.2em; color:${c};">${v}</div>
-            <div style="font-size:0.8em; color:var(--text-secondary);">${l}</div>
-        </div>`).join('');
-    }
-
-    // ── Performance ───────────────────────────────────────
-    function m15SetTimeRange(range, btn) {
-        m15TimeRange = range;
-        document.querySelectorAll('#m15-performance .filter-btn').forEach(b => b.classList.remove('active'));
-        btn.classList.add('active');
-        const cd = document.getElementById('m15-perf-custom-dates');
-        if (range === 'custom') {
-            cd.style.display = 'flex';
-            if (!document.getElementById('m15-perf-end').value) {
-                const today = new Date();
-                const weekAgo = new Date(today); weekAgo.setDate(today.getDate()-7);
-                document.getElementById('m15-perf-end').value = today.toISOString().split('T')[0];
-                document.getElementById('m15-perf-start').value = weekAgo.toISOString().split('T')[0];
-            }
-        } else {
-            cd.style.display = 'none';
-        }
-        m15UpdatePerformance();
-    }
-
-    function m15GetFilteredTrades() {
-        const now = new Date();
-        let filtered = [...m15Trades];
-        if (m15TimeRange === 'today') {
-            const today = now.toISOString().split('T')[0];
-            filtered = filtered.filter(t => t.date === today);
-        } else if (m15TimeRange === 'week') {
-            const day = now.getDay() || 7;
-            const mon = new Date(now); mon.setDate(now.getDate()-day+1);
-            const monStr = mon.toISOString().split('T')[0];
-            filtered = filtered.filter(t => t.date >= monStr);
-        } else if (m15TimeRange === 'month') {
-            const mk = `${now.getFullYear()}-${String(now.getMonth()+1).padStart(2,'0')}`;
-            filtered = filtered.filter(t => (t.date||'').startsWith(mk));
-        } else if (m15TimeRange === 'quarter') {
-            const q = Math.floor(now.getMonth()/3);
-            const qStart = new Date(now.getFullYear(), q*3, 1);
-            filtered = filtered.filter(t => t.date >= qStart.toISOString().split('T')[0]);
-        } else if (m15TimeRange === 'year') {
-            filtered = filtered.filter(t => (t.date||'').startsWith(now.getFullYear()+''));
-        } else if (m15TimeRange === 'custom') {
-            const s = document.getElementById('m15-perf-start')?.value;
-            const e = document.getElementById('m15-perf-end')?.value;
-            if (s && e) filtered = filtered.filter(t => t.date >= s && t.date <= e);
-        }
-        return filtered;
-    }
-
-    function m15UpdatePerformance() {
-        const filtered = m15GetFilteredTrades();
-        const wins = filtered.filter(t=>t.result==='win');
-        const losses = filtered.filter(t=>t.result==='loss');
-        const winLoss = [...wins, ...losses].sort((a,b)=>(a.date+a.entryTime).localeCompare(b.date+b.entryTime));
-        const totalR = winLoss.reduce((s,t)=>s+(t.rValue||0),0);
-        const wl = wins.length+losses.length;
-        const wr = wl>0?Math.round(wins.length/wl*100):0;
-
-        let bestWin=0, worstLoss=0, curWin=0, curLoss=0;
-        winLoss.forEach(t => {
-            if(t.result==='win'){curWin++;curLoss=0;bestWin=Math.max(bestWin,curWin);}
-            else{curLoss++;curWin=0;worstLoss=Math.max(worstLoss,curLoss);}
-        });
-
-        const set = (id, val, color) => { const el=document.getElementById(id); if(el){el.textContent=val; if(color) el.style.color=color;} };
-        set('m15-perf-trades', filtered.length);
-        set('m15-perf-winrate', wr+'%', wr>=60?'#27ae60':wr>=45?'#f39c12':'#e74c3c');
-        set('m15-perf-totalR', (totalR>=0?'+':'')+totalR.toFixed(2)+'R', totalR>0?'#27ae60':totalR<0?'#e74c3c':'#f39c12');
-        set('m15-perf-winStreak', bestWin);
-        set('m15-perf-lossStreak', worstLoss);
-
-        // By Type
-        const byType = document.getElementById('m15-perf-byType');
-        if (byType) {
-            byType.innerHTML = ['continuation','reversal'].map(type => {
-                const ts = filtered.filter(t=>t.type===type);
-                const tw = ts.filter(t=>t.result==='win').length;
-                const tl = ts.filter(t=>t.result==='loss').length;
-                const tr = ts.filter(t=>t.result!=='be_win'&&t.result!=='be_loss').reduce((s,t)=>s+(t.rValue||0),0);
-                const twr = (tw+tl)>0?Math.round(tw/(tw+tl)*100):0;
-                const label = type==='continuation'?'📈 Continuation':'🔄 Reversal';
-                return `<div style="display:flex; justify-content:space-between; padding:10px 0; border-bottom:1px solid var(--border-color);">
-                    <span style="font-weight:600;">${label}</span>
-                    <span>${ts.length} trades · ${twr}% WR · <span style="color:${tr>=0?'#27ae60':'#e74c3c'};">${tr>=0?'+':''}${tr.toFixed(2)}R</span></span>
-                </div>`;
-            }).join('');
-        }
-
-        // By Direction
-        const byDir = document.getElementById('m15-perf-byDir');
-        if (byDir) {
-            byDir.innerHTML = ['long','short'].map(dir => {
-                const ts = filtered.filter(t=>t.direction===dir);
-                const tw = ts.filter(t=>t.result==='win').length;
-                const tl = ts.filter(t=>t.result==='loss').length;
-                const tr = ts.filter(t=>t.result!=='be_win'&&t.result!=='be_loss').reduce((s,t)=>s+(t.rValue||0),0);
-                const twr = (tw+tl)>0?Math.round(tw/(tw+tl)*100):0;
-                const label = dir==='long'?'📈 Long':'📉 Short';
-                return `<div style="display:flex; justify-content:space-between; padding:10px 0; border-bottom:1px solid var(--border-color);">
-                    <span style="font-weight:600;">${label}</span>
-                    <span>${ts.length} trades · ${twr}% WR · <span style="color:${tr>=0?'#27ae60':'#e74c3c'};">${tr>=0?'+':''}${tr.toFixed(2)}R</span></span>
-                </div>`;
-            }).join('');
-        }
-    }
-
-    // ── History ───────────────────────────────────────────
-    function m15SetHistoryFilter(filter, btn) {
-        m15HistoryFilter = filter;
-        document.querySelectorAll('#m15-history-filters .filter-btn').forEach(b => b.classList.remove('active'));
-        btn.classList.add('active');
-        m15RenderHistory();
-    }
-
-    function m15RenderHistory() {
-        const el = document.getElementById('m15-historyContent');
-        if (!el) return;
-        let filtered = [...m15Trades];
-        if (m15HistoryFilter === 'win') filtered = filtered.filter(t=>t.result==='win');
-        else if (m15HistoryFilter === 'loss') filtered = filtered.filter(t=>t.result==='loss');
-        else if (m15HistoryFilter === 'be') filtered = filtered.filter(t=>t.result==='be_win'||t.result==='be_loss');
-        else if (m15HistoryFilter === 'continuation') filtered = filtered.filter(t=>t.type==='continuation');
-        else if (m15HistoryFilter === 'reversal') filtered = filtered.filter(t=>t.type==='reversal');
-
-        filtered.sort((a,b) => (b.date+b.entryTime).localeCompare(a.date+a.entryTime));
-
-        if (!filtered.length) { el.innerHTML = '<div class="no-data">No trades found</div>'; return; }
-
-        // Group by day
-        const days = {};
-        filtered.forEach(t => { if(!days[t.date]) days[t.date]=[]; days[t.date].push(t); });
-
-        el.innerHTML = Object.keys(days).sort().reverse().map(date => {
-            const dt = days[date];
-            const dayR = dt.filter(t=>t.result!=='be_win'&&t.result!=='be_loss').reduce((s,t)=>s+(t.rValue||0),0);
-            const d = new Date(date+'T00:00:00');
-            const label = d.toLocaleDateString('en-GB',{weekday:'long',day:'2-digit',month:'long',year:'numeric'});
-            return `<div style="margin-bottom:16px;">
-                <div style="display:flex; justify-content:space-between; padding:8px 12px; background:var(--bg-secondary); border-radius:8px; margin-bottom:6px;">
-                    <span style="font-weight:700;">${label}</span>
-                    <span style="font-weight:700; color:${dayR>0?'#27ae60':dayR<0?'#e74c3c':'#f39c12'};">${dayR>=0?'+':''}${dayR.toFixed(2)}R · ${dt.length} trade${dt.length!==1?'s':''}</span>
-                </div>
-                ${dt.map(t => m15TradeCard(t)).join('')}
-            </div>`;
-        }).join('');
-        setTimeout(m15LoadScreenshots, 50);
-    }
-
-    // ── M15 Discord ───────────────────────────────────────
-    function saveM15DiscordWebhook() {
-        const url = document.getElementById('discordM15WebhookInput').value.trim();
-        localStorage.setItem('discordM15WebhookUrl', url);
-        const status = document.getElementById('discordM15WebhookStatus');
-        status.textContent = url ? '✅ M15 Webhook URL saved.' : 'Webhook URL cleared.';
-        status.style.color = url ? '#27ae60' : '#7f8c8d';
-    }
-
-    function saveM15DiscordWebhook2() {
-        const url = document.getElementById('discordM15WebhookInput2').value.trim();
-        localStorage.setItem('discordM15WebhookUrl2', url);
-        const status = document.getElementById('discordM15WebhookStatus2');
-        status.textContent = url ? '✅ M15 Webhook URL saved.' : 'Webhook URL cleared.';
-        status.style.color = url ? '#27ae60' : '#7f8c8d';
-    }
-
-    async function m15SendDiscordTest(url, statusEl) {
-        if (!url) { alert('Please enter and save an M15 webhook URL first.'); return; }
-        statusEl.textContent = '⏳ Sending test message...';
-        try {
-            await fetch(url, {
-                method: 'POST',
-                headers: {'Content-Type': 'application/json'},
-                body: JSON.stringify({embeds:[{title:'✅ M15 Journal Connected', description:'Your M15 Discord integration is working!', color:0x27ae60, footer:{text:'R Journal — M15 Setups'}}]})
-            });
-            statusEl.textContent = '✅ Test message sent!';
-            statusEl.style.color = '#27ae60';
-        } catch(e) {
-            statusEl.textContent = '❌ Failed: ' + e.message;
-            statusEl.style.color = '#e74c3c';
-        }
-    }
-
-    async function testM15DiscordWebhook() {
-        const url = localStorage.getItem('discordM15WebhookUrl');
-        await m15SendDiscordTest(url, document.getElementById('discordM15WebhookStatus'));
-    }
-
-    async function testM15DiscordWebhook2() {
-        const url = localStorage.getItem('discordM15WebhookUrl2');
-        await m15SendDiscordTest(url, document.getElementById('discordM15WebhookStatus2'));
-    }
-
-    async function m15PostToDiscord(trade) {
-        const urls = [localStorage.getItem('discordM15WebhookUrl'), localStorage.getItem('discordM15WebhookUrl2')].filter(Boolean);
-        if (!urls.length) return;
-        const RESULT_EMOJI = {win:'🟢', loss:'🔴', be_win:'🟡', be_loss:'🟡'};
-        const RESULT_LABEL = {win:'WIN', loss:'LOSS', be_win:'BE/WIN', be_loss:'BE/LOSS'};
-        const rv = trade.rValue || 0;
-        const rStr = (rv >= 0 ? '+' : '') + rv.toFixed(2) + 'R';
-        const color = rv > 0 ? 0x27ae60 : rv < 0 ? 0xe74c3c : 0xf39c12;
-        const dir = trade.direction === 'long' ? '📈 LONG' : '📉 SHORT';
-        const type = trade.type === 'continuation' ? '📈 Continuation' : '🔄 Reversal';
-        const payload = {embeds:[{
-            title: `⚡ M15 Trade — ${trade.date}`,
-            color,
-            fields: [
-                {name: 'Result', value: `${RESULT_EMOJI[trade.result]} ${RESULT_LABEL[trade.result]} **${rStr}**`, inline: true},
-                {name: 'Direction', value: dir, inline: true},
-                {name: 'Type', value: type, inline: true},
-                {name: 'Time', value: `${trade.entryTime} → ${trade.exitTime}`, inline: true},
-            ],
-            footer: {text: 'R Journal — M15 Setups'},
-            timestamp: new Date().toISOString()
-        }]};
-        for (const url of urls) {
-            try {
-                await fetch(url, {
-                    method: 'POST',
-                    headers: {'Content-Type': 'application/json'},
-                    body: JSON.stringify(payload)
-                });
-            } catch(e) { console.warn('M15 Discord post failed:', e.message); }
-        }
-    }
-
-    // Init when DOM ready
-    window.addEventListener('load', () => {
-        // Delay slightly to let main journal init first
-        setTimeout(m15Init, 500);
-    });
-    </script>
-    <script>
-    // ═══════════════════════════════════════════════════════
-    // DISCIPLINE TAB — Phase 1 (Today screen, scoring, storage, Drive sync)
-    // Own storage: localStorage 'discipline' + Drive file discipline_journal.json
-    // Never touches `trades` or r_trading_journal.json
-    // ═══════════════════════════════════════════════════════
-    const DSC_KEY = 'discipline';
-    const DSC_FILE = 'discipline_journal.json';
-    const DSC_PILLARS = ['trading', 'training', 'nutrition', 'alcohol', 'sleep'];
-    const DSC_TYPES = ['Kickboxing', 'Upper body', 'Lower body', 'Full body', 'Padel', 'Zone 2', 'Rest day'];
-    const DSC_REST = 'Rest day';
-
-    // All state declared up front (hoisting lesson from the main journal)
-    let dsc = null;
-    let dscDate = null;
-    let dscToken = null;
-    let dscDriveFileId = null;
-    let dscDriveReady = false;      // true only after a successful Drive load (or confirmed no file)
-    let dscStatus = 'local';        // local | connecting | loading | saving | synced | error | expired
-    let dscStatusTime = null;
-    let dscDirty = false;
-    let dscSaving = false;
-    let dscSaveAgain = false;
-    let dscSaveTimer = null;
-    let dscConnectTimer = null;
-    let dscLastPull = 0;
-    let dscSettingsOpen = false;
-    let dscView = 'today';          // today | cal
-    let dscCalMonth = null;         // 'YYYY-MM' shown in the calendar view
-
-    // ── Dates ─────────────────────────────────────────────
-    function dscFmt(dt) { return dt.getFullYear() + '-' + String(dt.getMonth() + 1).padStart(2, '0') + '-' + String(dt.getDate()).padStart(2, '0'); }
-    function dscParse(s) { const p = s.split('-').map(Number); return new Date(p[0], p[1] - 1, p[2]); }
-    function dscTodayStr() { return dscFmt(new Date()); }
-    function dscAddDays(s, n) { const d = dscParse(s); d.setDate(d.getDate() + n); return dscFmt(d); }
-    function dscDiffDays(a, b) { return Math.round((dscParse(a) - dscParse(b)) / 86400000); }
-    function dscLabel(s) { return dscParse(s).toLocaleDateString('en-GB', { weekday: 'short', day: 'numeric', month: 'short' }); }
-    function dscEsc(s) { return String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'); }
-
-    // ── Data ──────────────────────────────────────────────
-    function dscDefaultSupps() {
-        return [
-            { id: 'creatine', name: 'Creatine', slot: 'am' },
-            { id: 'd3', name: 'Vitamin D3', slot: 'am' },
-            { id: 'zinc', name: 'Zinc', slot: 'am' },
-            { id: 'magnesium', name: 'Magnesium glycinate', slot: 'pm' },
-            { id: 'theanine', name: 'L-Theanine', slot: 'pm' }
-        ];
-    }
-    function dscDefaults() {
-        return { start: '2026-11-02', end: '2026-12-19', startWeightKg: 98.5, targetWeightKg: 93.5, proteinMinG: 150, kcalCap: 2400, sleepMinH: 6.5, windowStart: '14:00', windowEnd: '17:00', weeklyTarget: 32, supplements: dscDefaultSupps() };
-    }
-
-    function dscLoadLocal() {
-        try {
-            const raw = localStorage.getItem(DSC_KEY);
-            if (raw) {
-                const d = JSON.parse(raw);
-                if (d && typeof d === 'object') {
-                    d.days = d.days || {};
-                    d.settings = Object.assign(dscDefaults(), d.settings || {});
-                    return d;
-                }
-            }
-        } catch (e) { console.warn('Discipline: local load failed', e); }
-        return { settings: dscDefaults(), settingsUpdatedAt: null, days: {}, lastUpdated: null };
-    }
-
-    function dscSaveLocal() {
-        try { localStorage.setItem(DSC_KEY, JSON.stringify(dsc)); }
-        catch (e) { console.warn('Discipline: local save failed', e); }
-    }
-
-    function dscBlankDay() {
-        const s = dsc.settings;
-        return {
-            snapshot: { proteinMinG: s.proteinMinG, kcalCap: s.kcalCap, sleepMinH: s.sleepMinH, windowStart: s.windowStart, windowEnd: s.windowEnd, supps: dscSuppList().map(dscSuppCopy) },
-            trading: { count: null, inWindow: false, platformClosed: false, riskFixed: false, journaled: false },
-            training: { done: false, type: '', types: [] },
-            nutrition: { proteinG: null, underKcal: false },
-            alcohol: { drank: null },
-            sleep: { hours: null, bedtime: '' },
-            supps: { taken: {} },
-            weightKg: null,
-            note: '',
-            updatedAt: null
-        };
-    }
-
-    // Fill any missing fields (older or imported records) without touching existing values
-    function dscFill(d) {
-        const b = dscBlankDay();
-        Object.keys(b).forEach(function (k) {
-            if (d[k] === undefined) d[k] = b[k];
-            else if (b[k] && typeof b[k] === 'object' && !Array.isArray(b[k]) && d[k] && typeof d[k] === 'object') {
-                Object.keys(b[k]).forEach(function (kk) { if (d[k][kk] === undefined) d[k][kk] = b[k][kk]; });
-            }
-        });
-        return d;
-    }
-
-    // Read a day (does not create a record)
-    function dscDay(date) {
-        const d = dsc.days[date];
-        return d ? dscFill(d) : dscBlankDay();
-    }
-
-    // ── Scoring ───────────────────────────────────────────
-    function dscEval(d) {
-        const s = d.snapshot, t = d.trading, n = d.nutrition, r = {};
-        if (t.count === 2) r.trading = 'fail';
-        else if (t.count === 0) r.trading = t.platformClosed ? 'pass' : 'todo';
-        else if (t.count === 1) r.trading = (t.inWindow && t.platformClosed && t.riskFixed && t.journaled) ? 'pass' : 'todo';
-        else r.trading = 'todo';
-        r.training = d.training.done ? 'pass' : 'todo';
-        r.nutrition = (n.proteinG != null && n.proteinG >= s.proteinMinG && n.underKcal) ? 'pass' : 'todo';
-        r.alcohol = d.alcohol.drank === false ? 'pass' : (d.alcohol.drank === true ? 'fail' : 'todo');
-        r.sleep = d.sleep.hours == null ? 'todo' : (d.sleep.hours >= s.sleepMinH ? 'pass' : 'fail');
-        r.score = DSC_PILLARS.filter(function (p) { return r[p] === 'pass'; }).length;
-        return r;
-    }
-
-    // Consecutive days (ending today, or yesterday if today isn't done yet) where isGood(day, date) holds
-    function dscStreakBy(isGood) {
-        let date = dscTodayStr();
-        let n = 0;
-        if (!isGood(dscDay(date), date)) date = dscAddDays(date, -1);
-        while (n < 400) {
-            const d = dsc.days[date];
-            if (!d || !isGood(dscFill(d), date)) break;
-            n++;
-            date = dscAddDays(date, -1);
-        }
-        return n;
-    }
-    function dscStreak() { return dscStreakBy(function (d) { return dscEval(d).score === 5; }); }
-
-    function dscBestStreak(from, to) {
-        let best = 0, cur = 0, i = 0;
-        for (let dt = from; dt <= to && i < 400; dt = dscAddDays(dt, 1), i++) {
-            const d = dsc.days[dt];
-            if (d && dscEval(dscFill(d)).score === 5) { cur++; if (cur > best) best = cur; } else cur = 0;
-        }
-        return best;
-    }
-
-    function dscPerfectDays() {
-        const s = dsc.settings.start, e = dsc.settings.end;
-        return Object.keys(dsc.days).filter(function (k) {
-            return k >= s && k <= e && dscEval(dscFill(dsc.days[k])).score === 5;
-        }).length;
-    }
-
-    function dscWeightStats(date) {
-        const vals = [];
-        for (let i = 0; i < 7; i++) {
-            const d = dsc.days[dscAddDays(date, -i)];
-            if (d && d.weightKg != null) vals.push(d.weightKg);
-        }
-        if (!vals.length) return null;
-        const avg = vals.reduce(function (a, b) { return a + b; }, 0) / vals.length;
-        return { avg: avg, n: vals.length, toGoal: avg - dsc.settings.targetWeightKg };
-    }
-
-    // ── Updates ───────────────────────────────────────────
-    function dscUpdate(fn) {
-        if (dscDate > dscTodayStr()) return;
-        let d = dsc.days[dscDate];
-        if (!d) { d = dsc.days[dscDate] = dscBlankDay(); }
-        dscFill(d);
-        fn(d);
-        if (dscDate === dscTodayStr()) d.snapshot.supps = dscSuppList().map(dscSuppCopy);   // today follows the live supplement list
-        d.updatedAt = new Date().toISOString();
-        dsc.lastUpdated = d.updatedAt;
-        dscSaveLocal();
-        dscScheduleSave();
-        dscRender();
-    }
-
-    function dscSetPath(path, val) {
-        dscUpdate(function (d) {
-            const p = path.split('.');
-            let o = d;
-            for (let i = 0; i < p.length - 1; i++) o = o[p[i]];
-            o[p[p.length - 1]] = val;
-        });
-    }
-
-    function dscTog(path) {
-        const p = path.split('.');
-        let v = dscDay(dscDate);
-        p.forEach(function (k) { v = v[k]; });
-        dscSetPath(path, !v);
-    }
-
-    // Training activities: several per day, in the order tapped. Old single `type` values still show up.
-    function dscActivities(d) {
-        const t = d.training;
-        return (t.types && t.types.length) ? t.types.slice() : (t.type ? [t.type] : []);
-    }
-    function dscActivityOptions(d) {
-        return DSC_TYPES.concat(dscActivities(d).filter(function (x) { return DSC_TYPES.indexOf(x) < 0; }));
-    }
-    function dscToggleActivity(i) {
-        const name = dscActivityOptions(dscDay(dscDate))[i];
-        if (!name) return;
-        dscUpdate(function (d) {
-            const a = dscActivities(d);
-            const k = a.indexOf(name);
-            if (k >= 0) a.splice(k, 1);
-            else if (name === DSC_REST) { a.length = 0; a.push(name); }          // rest day excludes activities
-            else { const r = a.indexOf(DSC_REST); if (r >= 0) a.splice(r, 1); a.push(name); }
-            d.training.types = a;
-            d.training.type = '';
-        });
-    }
-
-    function dscNum(path, raw, min, max) {
-        let v = (raw === '' || raw == null) ? null : parseFloat(String(raw).replace(',', '.'));
-        if (v !== null && (isNaN(v) || v < min || v > max)) { alert('Value out of range (' + min + '–' + max + ')'); dscRender(); return; }
-        dscSetPath(path, v);
-    }
-
-    function dscSetSetting(key, raw, isNum) {
-        let v = raw;
-        if (isNum) {
-            v = parseFloat(String(raw).replace(',', '.'));
-            if (isNaN(v) || v <= 0) { alert('Enter a positive number'); dscRender(); return; }
-        }
-        if (!v) { dscRender(); return; }
-        dsc.settings[key] = v;
-        dsc.settingsUpdatedAt = new Date().toISOString();
-        dscSaveLocal();
-        dscScheduleSave();
-        dscRender();
-    }
-
-    // ── Date navigation ───────────────────────────────────
-    function dscShift(n) {
-        const nd = dscAddDays(dscDate, n);
-        if (nd > dscTodayStr()) return;
-        dscDate = nd;
-        dscRender();
-    }
-    function dscSetDate(v) { if (v && v <= dscTodayStr()) dscDate = v; dscRender(); }
-    function dscGoToday() { dscDate = dscTodayStr(); dscRender(); }
-    function dscToggleSettings() { dscSettingsOpen = !dscSettingsOpen; dscRender(); }
-
-    // ── Supplements (checklist outside the 5-point score) ─
-    function dscSuppCopy(x) { return { id: x.id, name: x.name, slot: x.slot === 'pm' ? 'pm' : 'am' }; }
-    function dscSuppList() {
-        const l = dsc && dsc.settings && dsc.settings.supplements;
-        return Array.isArray(l) ? l.filter(function (x) { return x && x.id && x.name; }) : [];
-    }
-
-    // Today follows the live list; past days use the list they were logged with
-    function dscSuppState(date) {
-        const d = dscDay(date);
-        const list = (date === dscTodayStr() ? dscSuppList() : (Array.isArray(d.snapshot.supps) ? d.snapshot.supps : [])).map(dscSuppCopy);
-        const taken = (d.supps && d.supps.taken) || {};
-        const n = list.filter(function (x) { return taken[x.id]; }).length;
-        return { list: list, taken: taken, n: n, total: list.length, done: list.length > 0 && n === list.length };
-    }
-    function dscSuppStreak() { return dscStreakBy(function (d, date) { return dscSuppState(date).done; }); }
-
-    function dscToggleSupp(i) {
-        const x = dscSuppState(dscDate).list[i];
-        if (!x) return;
-        dscUpdate(function (d) { d.supps.taken[x.id] = !d.supps.taken[x.id]; });
-    }
-
-    function dscSuppCardHtml(date) {
-        const ss = dscSuppState(date);
-        let inner = '';
-        if (!ss.total) {
-            inner = '<div class="dsc-hint">No supplements set up yet. Add them in Settings.</div>';
-        } else {
-            [['am', '☀️ Morning'], ['pm', '🌙 Evening']].forEach(function (g) {
-                const items = ss.list.map(function (x, i) { return { x: x, i: i }; }).filter(function (o) { return o.x.slot === g[0]; });
-                if (!items.length) return;
-                const nt = items.filter(function (o) { return ss.taken[o.x.id]; }).length;
-                inner += '<div class="dsc-hint dsc-slot">' + g[1] + ' · ' + nt + '/' + items.length + '</div><div class="dsc-row">' +
-                    items.map(function (o) { return dscBtn(dscEsc(o.x.name), !!ss.taken[o.x.id], 'dscToggleSupp(' + o.i + ')'); }).join('') + '</div>';
-            });
-            inner += '<div class="dsc-hint">Streak with everything taken: ' + dscSuppStreak() + ' · not part of the 5 points</div>';
-        }
-        return '<div class="dsc-card ' + (ss.done ? 'pass' : '') + '"><h3><span>💊 Supplements</span>' +
-            (ss.total ? '<span class="dsc-badge ' + (ss.done ? 'pass' : 'todo') + '">' + ss.n + '/' + ss.total + '</span>' : '') + '</h3>' + inner + '</div>';
-    }
-
-    function dscSuppCommit() {
-        const now = new Date().toISOString();
-        dsc.settingsUpdatedAt = now;
-        const d = dsc.days[dscTodayStr()];
-        if (d) { dscFill(d); d.snapshot.supps = dscSuppList().map(dscSuppCopy); d.updatedAt = now; dsc.lastUpdated = now; }
-        dscSaveLocal();
-        dscScheduleSave();
-        dscRender();
-    }
-    function dscSuppSet(i, field, val) {
-        const l = dscSuppList().map(dscSuppCopy);
-        if (!l[i]) return;
-        if (field === 'name') { val = String(val).trim().slice(0, 40); if (!val) { dscRender(); return; } }
-        if (field === 'slot' && val !== 'am' && val !== 'pm') return;
-        l[i][field] = val;
-        dsc.settings.supplements = l;
-        dscSuppCommit();
-    }
-    function dscSuppDel(i) {
-        const l = dscSuppList().map(dscSuppCopy);
-        if (!l[i]) return;
-        if (!confirm('Remove ' + l[i].name + ' from the list? Past days keep it.')) return;
-        l.splice(i, 1);
-        dsc.settings.supplements = l;
-        dscSuppCommit();
-    }
-    function dscSuppAdd() {
-        const inp = document.getElementById('dsc-supp-new'), sl = document.getElementById('dsc-supp-slot');
-        const name = inp ? inp.value.trim().slice(0, 40) : '';
-        if (!name) return;
-        const l = dscSuppList().map(dscSuppCopy);
-        l.push({ id: 's' + Date.now().toString(36) + Math.floor(Math.random() * 10000), name: name, slot: (sl && sl.value === 'pm') ? 'pm' : 'am' });
-        dsc.settings.supplements = l;
-        dscSuppCommit();
-    }
-    function dscSuppSettingsHtml() {
-        let h = '<h3 style="margin-top:16px;">Supplements</h3>' +
-            '<div class="dsc-hint" style="margin:0 0 8px 0;">Today follows this list. Past days keep the list they were logged with.</div>';
-        dscSuppList().forEach(function (x, i) {
-            h += '<div class="dsc-supp-edit"><input type="text" class="dsc-input" value="' + dscEsc(x.name) + '" onchange="dscSuppSet(' + i + ',\'name\',this.value)">' +
-                '<select class="dsc-input" onchange="dscSuppSet(' + i + ',\'slot\',this.value)"><option value="am"' + (x.slot !== 'pm' ? ' selected' : '') + '>Morning</option><option value="pm"' + (x.slot === 'pm' ? ' selected' : '') + '>Evening</option></select>' +
-                '<button type="button" class="dsc-btn bad" onclick="dscSuppDel(' + i + ')">✕</button></div>';
-        });
-        h += '<div class="dsc-supp-edit"><input type="text" id="dsc-supp-new" class="dsc-input" placeholder="Add supplement…">' +
-            '<select id="dsc-supp-slot" class="dsc-input"><option value="am">Morning</option><option value="pm">Evening</option></select>' +
-            '<button type="button" class="dsc-btn" onclick="dscSuppAdd()">Add</button></div>';
-        return h;
-    }
-
-    // ── Views: Today | Calendar ───────────────────────────
-    function dscPeriodText(date) {
-        const st = dsc.settings;
-        const n = dscDiffDays(date, st.start) + 1, total = dscDiffDays(st.end, st.start) + 1;
-        return (n >= 1 && n <= total) ? ('Day ' + n + ' of ' + total) : (n < 1 ? 'Before the period' : 'After the period');
-    }
-    function dscShort(s) { return dscParse(s).toLocaleDateString('en-GB', { day: 'numeric', month: 'short' }); }
-
-    function dscTabsHtml() {
-        return '<div class="dsc-tabs"><button type="button" class="dsc-tab' + (dscView === 'today' ? ' on' : '') + '" onclick="dscSetView(\'today\')">Today</button>' +
-            '<button type="button" class="dsc-tab' + (dscView === 'cal' ? ' on' : '') + '" onclick="dscSetView(\'cal\')">Calendar</button></div>';
-    }
-    function dscSetView(v) {
-        dscView = v;
-        if (v === 'cal') dscCalMonth = dscDate.slice(0, 7);
-        dscRender();
-    }
-    function dscOpenDay(date) {
-        if (date > dscTodayStr()) return;
-        dscDate = date;
-        dscView = 'today';
-        dscRender();
-        try { if (typeof window.scrollTo === 'function') window.scrollTo(0, 0); } catch (e) { }
-    }
-    function dscCalMin() {
-        const ks = Object.keys(dsc.days).sort();
-        const s = dsc.settings.start;
-        return ((ks.length && ks[0] < s) ? ks[0] : s).slice(0, 7);
-    }
-    function dscCalMax() {
-        const t = dscTodayStr(), e = dsc.settings.end;
-        return (e > t ? e : t).slice(0, 7);
-    }
-    function dscShiftMonth(n) {
-        const p = dscCalMonth.split('-').map(Number);
-        const k = dscFmt(new Date(p[0], p[1] - 1 + n, 1)).slice(0, 7);
-        if (k < dscCalMin() || k > dscCalMax()) return;
-        dscCalMonth = k;
-        dscRender();
-    }
-
-    function dscCalHtml() {
-        const st = dsc.settings, today = dscTodayStr();
-        if (!dscCalMonth) dscCalMonth = today.slice(0, 7);
-        const p = dscCalMonth.split('-').map(Number);
-        const first = new Date(p[0], p[1] - 1, 1);
-        const dim = new Date(p[0], p[1], 0).getDate();
-        const lead = (first.getDay() + 6) % 7;      // Monday first
-        let g = ['Mo', 'Tu', 'We', 'Th', 'Fr', 'Sa', 'Su'].map(function (x) { return '<div class="dsc-dow">' + x + '</div>'; }).join('');
-        for (let i = 0; i < lead; i++) g += '<div class="dsc-cell empty"></div>';
-        for (let day = 1; day <= dim; day++) {
-            const date = dscFmt(new Date(p[0], p[1] - 1, day));
-            const rec = dsc.days[date];
-            let cls = 'dsc-cell', inner = '<span class="dn">' + day + '</span>', label = dscLabel(date);
-            if (date > today) cls += ' future';
-            else if (rec) {
-                const sc = dscEval(dscFill(rec)).score;
-                cls += ' ' + (sc <= 1 ? 's01' : 's' + sc);
-                inner += '<span class="sc">' + sc + '</span>';
-                label += ', score ' + sc + ' of 5';
-            } else { cls += ' none'; label += ', not logged'; }
-            if (date === today) cls += ' today';
-            if (date < st.start || date > st.end) cls += ' outp';
-            g += (date > today)
-                ? '<div class="' + cls + '">' + inner + '</div>'
-                : '<button type="button" class="' + cls + '" aria-label="' + dscEsc(label) + '" onclick="dscOpenDay(\'' + date + '\')">' + inner + '</button>';
-        }
-        let h = '<div class="dsc-card"><div class="dsc-monthbar">' + dscBtn('◀', false, 'dscShiftMonth(-1)') +
-            '<div class="dsc-monthname">' + first.toLocaleDateString('en-GB', { month: 'long', year: 'numeric' }) + '</div>' +
-            dscBtn('▶', false, 'dscShiftMonth(1)') + '</div>';
-        h += '<div class="dsc-cal">' + g + '</div>' +
-            '<div class="dsc-legend"><span><i class="s5"></i>5</span><span><i class="s4"></i>4</span><span><i class="s3"></i>3</span><span><i class="s2"></i>2</span><span><i class="s01"></i>0–1</span><span><i class="none"></i>not logged</span></div>' +
-            '<div class="dsc-hint">Tap a day to open it. Faded days are outside the ' + dscShort(st.start) + ' – ' + dscShort(st.end) + ' period.</div></div>';
-        return h + dscStatsHtml();
-    }
-
-    function dscStatsHtml() {
-        const st = dsc.settings, today = dscTodayStr();
-        const note = function (t) { return '<div class="dsc-card"><div class="dsc-hint">' + t + '</div></div>'; };
-        if (today < st.start) return note('The period starts ' + dscLabel(st.start) + '. Stats appear once it begins.');
-        const to = today < st.end ? today : st.end;
-        const dates = [];
-        for (let dt = st.start, i = 0; dt <= to && i < 400; dt = dscAddDays(dt, 1), i++) {
-            if (dt === today && !dsc.days[dt]) continue;     // today only counts once something is logged
-            dates.push(dt);
-        }
-        if (!dates.length) return note('Log your first day to see stats.');
-        const evs = dates.map(function (dt) { return dsc.days[dt] ? dscEval(dscFill(dsc.days[dt])) : null; });
-        const sum = evs.reduce(function (a, e) { return a + (e ? e.score : 0); }, 0);
-        const perfect = evs.filter(function (e) { return e && e.score === 5; }).length;
-        const logged = evs.filter(Boolean).length;
-        const N = dates.length;
-
-        const tile = function (v, l) { return '<div class="dsc-tile"><b>' + v + '</b><span>' + l + '</span></div>'; };
-        let h = '<div class="dsc-tiles">' +
-            tile((sum / N).toFixed(1) + '<small>/5</small>', 'Average score') +
-            tile(perfect + '<small>/' + N + '</small>', 'Perfect days') +
-            tile(dscBestStreak(st.start, to), 'Best streak (now ' + dscStreak() + ')') +
-            tile(logged + '<small>/' + N + '</small>', 'Days logged') + '</div>';
-
-        const bar = function (label, pass) {
-            const pct = Math.round(100 * pass / N);
-            return '<div class="dsc-bar"><span class="bl">' + label + '</span><span class="bt"><i style="width:' + pct + '%"></i></span><span class="bv">' + pct + '% · ' + pass + '/' + N + '</span></div>';
-        };
-        const names = { trading: 'Trading', training: 'Training', nutrition: 'Nutrition', alcohol: 'Alcohol', sleep: 'Sleep' };
-        h += '<div class="dsc-card"><h3><span>Pillars</span></h3>' +
-            DSC_PILLARS.map(function (pl) { return bar(names[pl], evs.filter(function (e) { return e && e[pl] === 'pass'; }).length); }).join('') +
-            bar('Supplements', dates.filter(function (dt) { return dscSuppState(dt).done; }).length) +
-            '<div class="dsc-hint">Share of days passed since ' + dscShort(st.start) + '. Days not logged count as missed. Supplements are not scored.</div></div>';
-
-        // Weeks (Mon–Sun, only days inside the period)
-        let rows = '<div class="dsc-wk hd"><span>Week</span><span>Score</span><span></span><span>Avg kg</span></div>';
-        let ws = dscAddDays(st.start, -((dscParse(st.start).getDay() + 6) % 7));
-        for (let i = 0; ws <= to && i < 60; ws = dscAddDays(ws, 7), i++) {
-            const wd = [];
-            for (let k = 0; k < 7; k++) { const dt = dscAddDays(ws, k); if (dt >= st.start && dt <= st.end) wd.push(dt); }
-            if (!wd.length) continue;
-            let sc = 0, wsum = 0, wn = 0;
-            wd.forEach(function (dt) {
-                const r = dsc.days[dt];
-                if (!r) return;
-                sc += dscEval(dscFill(r)).score;
-                if (r.weightKg != null) { wsum += r.weightKg; wn++; }
-            });
-            const complete = wd[wd.length - 1] < today;
-            const target = Math.ceil(st.weeklyTarget * wd.length / 7);
-            rows += '<div class="dsc-wk"><span>' + dscShort(ws) + ' – ' + dscShort(dscAddDays(ws, 6)) + '</span>' +
-                '<span><b>' + sc + '</b>/' + (5 * wd.length) + '</span>' +
-                '<span>' + (complete ? (sc >= target ? '✅' : '❌') : '…') + '</span>' +
-                '<span>' + (wn ? (wsum / wn).toFixed(1) : '–') + '</span></div>';
-        }
-        const ws7 = dscWeightStats(today);
-        h += '<div class="dsc-card"><h3><span>Weeks</span></h3>' + rows +
-            '<div class="dsc-hint">Target ' + st.weeklyTarget + '/35 for a full week (scaled for a part week). The mark appears once the week is over.</div>' +
-            '<div class="dsc-hint">Weight: start ' + st.startWeightKg + ' kg → ' + (ws7 ? ws7.avg.toFixed(1) + ' kg (7-day avg)' : 'no recent weigh-ins') + ' → goal ' + st.targetWeightKg + ' kg</div></div>';
-        return h;
-    }
-
-    // ── Rendering ─────────────────────────────────────────
-    function dscBtn(label, on, onclick, cls) {
-        return '<button type="button" class="dsc-btn ' + (cls || '') + (on ? ' on' : '') + '" onclick="' + onclick + '">' + label + '</button>';
-    }
-
-    function dscBadge(st, past) {
-        if (st === 'pass') return '<span class="dsc-badge pass">✅ Pass</span>';
-        if (st === 'fail') return '<span class="dsc-badge fail">❌ Fail</span>';
-        return past ? '<span class="dsc-badge missed">Missed</span>' : '<span class="dsc-badge todo">To do</span>';
-    }
-
-    function dscCard(title, st, past, inner) {
-        const cls = st === 'todo' ? (past ? 'missed' : '') : st;
-        return '<div class="dsc-card ' + cls + '"><h3><span>' + title + '</span>' + dscBadge(st, past) + '</h3>' + inner + '</div>';
-    }
-
-    function dscRender() {
-        const root = document.getElementById('dsc-root');
-        if (!root) return;
-        const date = dscDate, today = dscTodayStr(), past = date < today;
-        const d = dscDay(date), ev = dscEval(d), s = d.snapshot, st = dsc.settings;
-
-        // Subtitle: day counter
-        const sub = document.getElementById('dsc-sub');
-        if (sub) sub.textContent = (dscView === 'cal') ? ('Overview · ' + dscPeriodText(today)) : (dscLabel(date) + ' · ' + dscPeriodText(date));
-
-        let h = dscTabsHtml();
-        if (dscView === 'cal') {
-            root.innerHTML = h + dscCalHtml();
-            dscRenderSync();
-            return;
-        }
-
-        // Date bar
-        h += '<div class="dsc-datebar">' +
-            dscBtn('◀', false, 'dscShift(-1)') +
-            '<input type="date" class="dsc-input" value="' + date + '" max="' + today + '" onchange="dscSetDate(this.value)">' +
-            dscBtn('▶', false, 'dscShift(1)') +
-            (date !== today ? dscBtn('Today', false, 'dscGoToday()') : '') +
-            '</div>';
-
-        // Score banner
-        const dots = DSC_PILLARS.map(function (p) { return ev[p] === 'pass' ? '✅' : ev[p] === 'fail' ? '❌' : '⚪'; }).join('');
-        h += '<div class="dsc-score"><div class="dsc-big">' + ev.score + '<span>/5</span></div><div class="dsc-dots">' + dots + '</div>' +
-            '<div class="dsc-meta">Perfect-day streak: ' + dscStreak() + ' · Perfect days in period: ' + dscPerfectDays() + '</div></div>';
-
-        // Trading
-        const t = d.trading;
-        let ti = '<div class="dsc-row">' +
-            dscBtn('No trade', t.count === 0, "dscSetPath('trading.count',0)") +
-            dscBtn('1 trade', t.count === 1, "dscSetPath('trading.count',1)") +
-            dscBtn('2+ trades', t.count === 2, "dscSetPath('trading.count',2)", 'bad') + '</div>';
-        if (t.count === 2) ti += '<div class="dsc-note bad">Rule broken: one trade per day. Log it as a slip.</div>';
-        if (t.count === 1) {
-            ti += '<div class="dsc-row">' +
-                dscBtn('Entered inside ' + dscEsc(s.windowStart) + '–' + dscEsc(s.windowEnd), t.inWindow, "dscTog('trading.inWindow')") +
-                dscBtn('Risk at fixed size', t.riskFixed, "dscTog('trading.riskFixed')") +
-                dscBtn('Journal entry logged', t.journaled, "dscTog('trading.journaled')") + '</div>';
-        }
-        if (t.count === 0 || t.count === 1) {
-            ti += '<div class="dsc-row">' + dscBtn('Platform closed after session', t.platformClosed, "dscTog('trading.platformClosed')") + '</div>';
-        }
-        h += dscCard('📈 Trading', ev.trading, past, ti);
-
-        // Training
-        const acts = dscActivities(d);
-        const isRest = acts.indexOf(DSC_REST) >= 0;
-        let tri = '<div class="dsc-hint">What did you do? Tap all that apply.</div><div class="dsc-row">' +
-            dscActivityOptions(d).map(function (x, i) { return dscBtn(dscEsc(x), acts.indexOf(x) >= 0, 'dscToggleActivity(' + i + ')'); }).join('') +
-            '</div><div class="dsc-row">' +
-            dscBtn(isRest ? 'Rest day respected' : 'Session done', d.training.done, "dscTog('training.done')") + '</div>';
-        h += dscCard('🏋️ Training', ev.training, past, tri);
-
-        // Nutrition
-        const n = d.nutrition;
-        let ni = '<div class="dsc-row"><div class="dsc-field"><label>Protein (g), target ≥ ' + s.proteinMinG + '</label>' +
-            '<input type="number" class="dsc-input" inputmode="numeric" min="0" max="500" step="1" value="' + (n.proteinG == null ? '' : n.proteinG) + '" placeholder="grams" onchange="dscNum(\'nutrition.proteinG\', this.value, 0, 500)"></div></div>' +
-            '<div class="dsc-row">' + dscBtn('Under ' + s.kcalCap + ' kcal (estimate)', n.underKcal, "dscTog('nutrition.underKcal')") + '</div>';
-        h += dscCard('🍗 Nutrition', ev.nutrition, past, ni);
-
-        // Alcohol
-        h += dscCard('🚫 Alcohol', ev.alcohol, past,
-            '<div class="dsc-row">' + dscBtn('✅ Zero drinks', d.alcohol.drank === false, "dscSetPath('alcohol.drank',false)") +
-            dscBtn('🍺 Had a drink', d.alcohol.drank === true, "dscSetPath('alcohol.drank',true)", 'bad') + '</div>');
-
-        // Sleep
-        const sl = d.sleep;
-        h += dscCard('😴 Sleep', ev.sleep, past,
-            '<div class="dsc-row"><div class="dsc-field"><label>Hours last night, target ≥ ' + s.sleepMinH + '</label>' +
-            '<input type="number" class="dsc-input" inputmode="decimal" min="0" max="24" step="0.1" value="' + (sl.hours == null ? '' : sl.hours) + '" placeholder="from Apple Watch" onchange="dscNum(\'sleep.hours\', this.value, 0, 24)"></div>' +
-            '<div class="dsc-field"><label>Bedtime (optional)</label><input type="time" class="dsc-input" value="' + dscEsc(sl.bedtime) + '" onchange="dscSetPath(\'sleep.bedtime\', this.value)"></div></div>');
-
-        // Supplements (not scored)
-        h += dscSuppCardHtml(date);
-
-        // Weigh-in (not scored)
-        const ws = dscWeightStats(date);
-        h += '<div class="dsc-card"><h3><span>⚖️ Weigh-in</span></h3><div class="dsc-row"><div class="dsc-field"><label>Morning weight (kg)</label>' +
-            '<input type="number" class="dsc-input" inputmode="decimal" min="30" max="250" step="0.1" value="' + (d.weightKg == null ? '' : d.weightKg) + '" placeholder="kg" onchange="dscNum(\'weightKg\', this.value, 30, 250)"></div></div>' +
-            '<div class="dsc-hint">' + (ws ? ('7-day average: ' + ws.avg.toFixed(1) + ' kg (' + ws.n + ' weigh-in' + (ws.n > 1 ? 's' : '') + ') · ' + (ws.toGoal > 0 ? ws.toGoal.toFixed(1) + ' kg to the ' + st.targetWeightKg + ' kg goal' : 'goal of ' + st.targetWeightKg + ' kg reached')) : ('Start ' + st.startWeightKg + ' kg → goal ' + st.targetWeightKg + ' kg')) + '</div></div>';
-
-        // Note
-        h += '<div class="dsc-card"><h3><span>📝 Note</span></h3><input type="text" class="dsc-input" value="' + dscEsc(d.note) + '" placeholder="One line (optional)" onchange="dscSetPath(\'note\', this.value)"></div>';
-
-        // Settings
-        h += '<button type="button" class="dsc-btn dsc-settings-toggle" onclick="dscToggleSettings()">' + (dscSettingsOpen ? '▲ Hide settings' : '⚙️ Settings and backup') + '</button>';
-        if (dscSettingsOpen) {
-            const num = function (label, key) { return '<div class="dsc-field"><label>' + label + '</label><input type="number" class="dsc-input" inputmode="decimal" step="0.1" value="' + st[key] + '" onchange="dscSetSetting(\'' + key + '\', this.value, true)"></div>'; };
-            const tm = function (label, key) { return '<div class="dsc-field"><label>' + label + '</label><input type="time" class="dsc-input" value="' + st[key] + '" onchange="dscSetSetting(\'' + key + '\', this.value, false)"></div>'; };
-            const dt = function (label, key) { return '<div class="dsc-field"><label>' + label + '</label><input type="date" class="dsc-input" value="' + st[key] + '" onchange="dscSetSetting(\'' + key + '\', this.value, false)"></div>'; };
-            h += '<div class="dsc-settings"><h3>Targets</h3>' +
-                '<div class="dsc-hint" style="margin:0 0 8px 0;">Changes apply to days you log from now on. Days already logged keep the thresholds they were logged with.</div>' +
-                '<div class="dsc-row">' + num('Protein min (g)', 'proteinMinG') + num('Calorie cap (kcal)', 'kcalCap') + num('Sleep min (h)', 'sleepMinH') + '</div>' +
-                '<div class="dsc-row">' + num('Weekly target (of 35)', 'weeklyTarget') + '</div>' +
-                '<div class="dsc-row">' + tm('Trading window start', 'windowStart') + tm('Trading window end', 'windowEnd') + '</div>' +
-                '<div class="dsc-row">' + num('Start weight (kg)', 'startWeightKg') + num('Goal weight (kg)', 'targetWeightKg') + '</div>' +
-                '<div class="dsc-row">' + dt('Period start', 'start') + dt('Period end', 'end') + '</div>' +
-                dscSuppSettingsHtml() +
-                '<h3 style="margin-top:16px;">Backup</h3><div class="dsc-row">' +
-                dscBtn('📥 Export JSON', false, 'dscExport()') +
-                dscBtn('📤 Import JSON (merges)', false, "document.getElementById('dsc-import').click()") + '</div>' +
-                '<input type="file" id="dsc-import" accept=".json" style="display:none;" onchange="dscImport(event)"></div>';
-        }
-
-        root.innerHTML = h;
-        dscRenderSync();
-    }
-
-    // Skip full re-render while the user is typing (used after background Drive pulls)
-    function dscRenderSoft() {
-        const a = document.activeElement;
-        if (a && /INPUT|SELECT|TEXTAREA/.test(a.tagName) && a.closest && a.closest('#dsc-root')) { dscRenderSync(); return; }
-        dscRender();
-    }
-
-    function dscRenderSync() {
-        const el = document.getElementById('dsc-sync');
-        if (!el) return;
-        const tm = dscStatusTime ? dscStatusTime.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }) : '';
-        const map = {
-            local: ['💾', 'Saved on this device only.', 'Connect Google Drive', 'dscConnect()'],
-            connecting: ['⏳', 'Connecting to Google Drive…'],
-            loading: ['⏳', 'Loading from Drive…'],
-            saving: ['⏳', 'Saving to Drive…'],
-            synced: ['☁️', 'Synced with Drive' + (tm ? ' at ' + tm : '') + '.'],
-            error: ['⚠️', 'Drive sync failed. Your data is safe on this device.', 'Retry', 'dscRetry()'],
-            expired: ['🔑', 'Drive session expired.', 'Reconnect', 'dscConnect()']
-        };
-        const m = map[dscStatus] || map.local;
-        el.innerHTML = '<div class="dsc-sync"><span>' + m[0] + ' ' + m[1] + '</span>' + (m[2] ? '<button type="button" class="dsc-btn" onclick="' + m[3] + '">' + m[2] + '</button>' : '') + '</div>';
-    }
-
-    function dscSetStatus(s) {
-        dscStatus = s;
-        if (s === 'synced') dscStatusTime = new Date();
-        dscRenderSync();
-    }
-
-    // ── Backup ────────────────────────────────────────────
-    function dscExport() {
-        const blob = new Blob([JSON.stringify(dsc, null, 2)], { type: 'application/json' });
-        const url = URL.createObjectURL(blob);
-        const a = document.createElement('a');
-        a.href = url;
-        a.download = 'discipline_backup_' + dscTodayStr() + '.json';
-        document.body.appendChild(a);
-        a.click();
-        document.body.removeChild(a);
-        URL.revokeObjectURL(url);
-    }
-
-    function dscImport(ev) {
-        const f = ev.target.files[0];
-        if (!f) return;
-        const r = new FileReader();
-        r.onload = function (e) {
-            try {
-                const data = JSON.parse(e.target.result);
-                if (!data || !data.days) throw new Error('Not a Discipline backup');
-                if (!confirm('Merge this backup into your Discipline data? Newer entries win; nothing is deleted.')) { ev.target.value = ''; return; }
-                dscMerge(data);
-                dscSaveLocal();
-                dscScheduleSave();
-                dscRender();
-                alert('Backup merged.');
-            } catch (err) { alert('Import failed: ' + err.message); }
-            ev.target.value = '';
-        };
-        r.readAsText(f);
-    }
-
-    // ── Merge (per-day, newest updatedAt wins) ────────────
-    // Returns true if local has anything the remote lacks (so we should push)
-    function dscMerge(remote) {
-        let localAhead = false;
-        if (!remote || typeof remote !== 'object') return true;
-        if (remote.settings && remote.settingsUpdatedAt && (!dsc.settingsUpdatedAt || remote.settingsUpdatedAt > dsc.settingsUpdatedAt)) {
-            dsc.settings = Object.assign(dscDefaults(), remote.settings);
-            dsc.settingsUpdatedAt = remote.settingsUpdatedAt;
-        } else if (dsc.settingsUpdatedAt && (!remote.settingsUpdatedAt || dsc.settingsUpdatedAt > remote.settingsUpdatedAt)) {
-            localAhead = true;
-        }
-        const rd = remote.days || {};
-        Object.keys(rd).forEach(function (k) {
-            const l = dsc.days[k];
-            if (!l || (rd[k].updatedAt || '') > (l.updatedAt || '')) dsc.days[k] = rd[k];
-            else if ((l.updatedAt || '') > (rd[k].updatedAt || '')) localAhead = true;
-        });
-        Object.keys(dsc.days).forEach(function (k) { if (!rd[k]) localAhead = true; });
-        return localAhead;
-    }
-
-    // ── Drive sync (own file, own token handling) ─────────
-    async function dscDriveFetch(url, opts) {
-        const o = Object.assign({}, opts || {});
-        o.headers = Object.assign({ 'Authorization': 'Bearer ' + dscToken }, o.headers || {});
-        const r = await fetch(url, o);
-        if (r.status === 401) { dscToken = null; dscDriveReady = false; dscSetStatus('expired'); throw new Error('401'); }
-        if (!r.ok) throw new Error('HTTP ' + r.status);
-        return r;
-    }
-
-    async function dscFindFile() {
-        const q = encodeURIComponent("name='" + DSC_FILE + "' and trashed=false");
-        const r = await dscDriveFetch('https://www.googleapis.com/drive/v3/files?q=' + q + '&fields=files(id,name,modifiedTime)&orderBy=modifiedTime%20desc&spaces=drive');
-        const j = await r.json();
-        return (j.files && j.files.length) ? j.files[0].id : null;
-    }
-
-    async function dscLoadFromDrive(silent) {
-        if (!dscToken) return;
-        if (!silent) dscSetStatus('loading');
-        try {
-            dscDriveFileId = await dscFindFile();
-            let localAhead = true;
-            if (dscDriveFileId) {
-                const r = await dscDriveFetch('https://www.googleapis.com/drive/v3/files/' + dscDriveFileId + '?alt=media');
-                const remote = await r.json();
-                localAhead = dscMerge(remote);
-            }
-            dscDriveReady = true;
-            dscLastPull = Date.now();
-            dscSaveLocal();
-            dscSetStatus('synced');
-            dscRenderSoft();
-            if (localAhead) dscScheduleSave();
-        } catch (e) {
-            console.warn('Discipline: Drive load failed', e);
-            if (dscStatus !== 'expired') dscSetStatus('error');
-        }
-    }
-
-    function dscScheduleSave() {
-        dscDirty = true;
-        if (!dscToken || !dscDriveReady) return;
-        if (dscSaving) { dscSaveAgain = true; return; }
-        clearTimeout(dscSaveTimer);
-        dscSaveTimer = setTimeout(dscSaveToDrive, 1500);
-    }
-
-    async function dscSaveToDrive() {
-        if (!dscToken || !dscDriveReady || dscSaving) return;
-        dscSaving = true;
-        dscDirty = false;
-        dscSetStatus('saving');
-        let failed = false;
-        try {
-            const body = JSON.stringify({ settings: dsc.settings, settingsUpdatedAt: dsc.settingsUpdatedAt, days: dsc.days, lastUpdated: new Date().toISOString() });
-            if (!dscDriveFileId) dscDriveFileId = await dscFindFile();
-            if (!dscDriveFileId) {
-                const meta = await dscDriveFetch('https://www.googleapis.com/drive/v3/files', {
-                    method: 'POST',
-                    headers: { 'Content-Type': 'application/json' },
-                    body: JSON.stringify({ name: DSC_FILE, mimeType: 'application/json' })
-                }).then(function (r) { return r.json(); });
-                dscDriveFileId = meta.id;
-            }
-            await dscDriveFetch('https://www.googleapis.com/upload/drive/v3/files/' + dscDriveFileId + '?uploadType=media', {
-                method: 'PATCH',
-                headers: { 'Content-Type': 'application/json' },
-                body: body
-            });
-            dscSetStatus('synced');
-        } catch (e) {
-            failed = true;
-            dscDirty = true;
-            console.warn('Discipline: Drive save failed', e);
-            if (dscStatus !== 'expired') dscSetStatus('error');
-        } finally {
-            dscSaving = false;
-            if (dscSaveAgain && !failed) { dscSaveAgain = false; dscScheduleSave(); }
-            else dscSaveAgain = false;
-        }
-    }
-
-    function dscWantDrive() {
-        try { return localStorage.getItem('discipline_drive') === '1' || (typeof useDriveSync !== 'undefined' && useDriveSync); }
-        catch (e) { return false; }
-    }
-
-    function dscRequestToken(interactive) {
-        if (typeof tokenClient === 'undefined' || !tokenClient || typeof gisInited === 'undefined' || !gisInited) {
-            if (interactive) alert('Google sign-in is still loading. Try again in a few seconds.');
-            else dscSetStatus('local');
-            return;
-        }
-        dscSetStatus('connecting');
-        tokenClient.callback = function (resp) {
-            clearTimeout(dscConnectTimer);
-            if (!resp || resp.error || !resp.access_token) { dscSetStatus('local'); return; }
-            dscToken = resp.access_token;
-            try { localStorage.setItem('discipline_drive', '1'); } catch (e) { }
-            dscLoadFromDrive();
-        };
-        const prior = (function () { try { return localStorage.getItem('discipline_drive') === '1'; } catch (e) { return false; } })();
-        tokenClient.requestAccessToken({ prompt: (interactive && !prior) ? 'consent' : '' });
-        if (!interactive) {
-            clearTimeout(dscConnectTimer);
-            dscConnectTimer = setTimeout(function () { if (dscStatus === 'connecting') dscSetStatus('local'); }, 8000);
-        }
-    }
-
-    function dscConnect() { dscRequestToken(true); }
-    function dscRetry() { if (!dscToken) dscRequestToken(true); else dscLoadFromDrive(); }
-
-    function dscDriveInit(tries) {
-        tries = tries || 0;
-        // Reuse the main journal's token when it already has one (desktop with Drive sync on)
-        if (typeof accessToken !== 'undefined' && accessToken) {
-            dscToken = accessToken;
-            try { localStorage.setItem('discipline_drive', '1'); } catch (e) { }
-            dscLoadFromDrive();
-            return;
-        }
-        if (!dscWantDrive()) { dscSetStatus('local'); return; }
-        const mainLoading = (typeof useDriveSync !== 'undefined' && useDriveSync && typeof driveHasLoaded !== 'undefined' && !driveHasLoaded);
-        const gisReady = (typeof gisInited !== 'undefined' && gisInited);
-        if ((!gisReady || mainLoading) && tries < 24) { setTimeout(function () { dscDriveInit(tries + 1); }, 500); return; }
-        dscRequestToken(false);
-    }
-
-    // Flush on leaving, refresh on returning (phone <-> desktop)
-    document.addEventListener('visibilitychange', function () {
-        if (document.hidden) {
-            if (dscDirty && dscToken && dscDriveReady) { clearTimeout(dscSaveTimer); dscSaveToDrive(); }
-        } else if (dscToken && dscDriveReady && !dscDirty && !dscSaving && Date.now() - dscLastPull > 60000) {
-            dscLoadFromDrive(true);
-        }
-    });
-    window.addEventListener('pagehide', function () {
-        if (dscDirty && dscToken && dscDriveReady) { clearTimeout(dscSaveTimer); dscSaveToDrive(); }
-    });
-
-    // ── Init ──────────────────────────────────────────────
-    dsc = dscLoadLocal();
-    dscDate = dscTodayStr();
-    dscRender();
-    window.addEventListener('load', function () {
-        setTimeout(function () {
-            if (location.hash === '#discipline') {
-                const nav = document.querySelector('.nav-item[onclick*="discipline"]');
-                if (nav) nav.click();
-            }
-        }, 200);
-        setTimeout(dscDriveInit, 1800);
-    });
-    </script>
+    
+    
     <!-- Drive Sync Status Widget - Fixed Bottom Left -->
     <div id="drive-status-widget" style="position: fixed; bottom: 50px; left: 10px; width: 190px; background: var(--card-bg); padding: 8px 12px; border-radius: 8px; box-shadow: 0 4px 12px var(--card-shadow); z-index: 1001; border: 2px solid #4285f4;">
         <div style="display: flex; align-items: center; gap: 8px; margin-bottom: 2px;">
@@ -7900,42 +6048,102 @@
     // Account vs journal check, rule flags, not-taken setups, window analytics.
     // All trade times are New York time.
     // ═══════════════════════════════════════════════════════
-    var PLAN_VERSION = 2;
+    // v7 (7 Dec 2026): switch to the mentor's M15 model. Trades before m15From keep the
+    // old H1 rules (saved in preM15), so the streak since 26 Nov is not rewritten.
+    var PLAN_VERSION = 3;
     var PLAN_DEFAULTS = {
         version: PLAN_VERSION,
-        baseRisk: 200,          // $ risk per trade (1R) on the lead account
+        baseRisk: 150,          // $ risk per trade (1R) on the lead account: 1 MNQ
         allowedGap: 50,         // $ difference tolerated (commissions, slippage)
-        windows: '07:47-08:10, 09:47-10:10, 10:47-11:10', // macros, entries from 3 min before
-        platformOpen: '07:40',  // platform (order entry) opens
+        windows: '08:30-11:45', // M15 trading window, NY (from the Sep backtest; set to the mentor's window)
+        platformOpen: '08:20',  // platform (order entry) opens
         maxTrades: 3,           // the day ends at this many trades
         dailyStopR: 2,          // the day ends at -2R
         dailyTargetR: 2,        // the day ends at +2R
-        dailyLock: 450,         // $ daily loss lock on the lead account
-        maxSingleLoss: 250,     // $ biggest acceptable single loss (risk + slippage)
-        minSizeRisk: 100,       // $ max risk per trade on the day after a rule break
+        dailyLock: 350,         // $ daily loss lock on the lead account (2R + margin)
+        maxSingleLoss: 200,     // $ biggest acceptable single loss (risk + slippage)
+        minSizeRisk: 150,       // $ max risk per trade on the day after a rule break (1 MNQ)
         allowedGrades: ['A', 'B'],
-        afterLossGrade: 'A',    // grade required for the next trade after a loss ('' = any allowed)
-        blockedModel: 'model3', // model id that is off-plan
+        afterLossGrade: '',     // removed 27 Nov
+        blockedModel: '',
+        planModels: ['m15_cont', 'm15_rev', 'h1_cont', 'h1_rev'], // only these setups are on plan from m15From
+        m15From: '2026-12-07',  // first day of the M15 model
+        checklistItems: [
+            'Inside the M15 window',
+            'Continuation or Reversal is clear',
+            'Stop and target set before entry',
+            '1 MNQ, about $150 risk'
+        ],
+        requireChecklist: false, // checklist removed 7 Dec
         flagHalfSize: true,     // ±0.5R trades are a rule break (fixed size or skip)
-        requireGradeFirst: true,// "grade written before entry" must be ticked
+        requireGradeFirst: false,// removed 7 Dec
         streakGoal: 15,
         streakStart: '2026-11-26' // streak only counts trading days from this date
     };
-    // Rule values that the 25 Nov game plan replaced. Old saved settings get these once.
-    var PLAN_V2_KEYS = ['baseRisk', 'windows', 'platformOpen', 'maxTrades', 'dailyStopR', 'dailyTargetR', 'dailyLock',
-        'maxSingleLoss', 'minSizeRisk', 'allowedGrades', 'afterLossGrade', 'flagHalfSize', 'requireGradeFirst', 'streakGoal'];
+    // The 25 Nov (H1 model) plan, used for trades before m15From when nothing was saved.
+    var PLAN_H1_DEFAULTS = { baseRisk: 200, windows: '07:47-08:10, 09:47-10:10, 10:47-11:10', maxTrades: 3, dailyStopR: 2, dailyTargetR: 2,
+        dailyLock: 450, maxSingleLoss: 250, minSizeRisk: 100, allowedGrades: ['A', 'B'], afterLossGrade: '', blockedModel: 'model3',
+        planModels: null, requireChecklist: false, flagHalfSize: true, requireGradeFirst: true };
+    var PLAN_RULE_KEYS = Object.keys(PLAN_H1_DEFAULTS);
+    // Rule values the M15 plan replaces. Old saved settings get these once.
+    var PLAN_V3_KEYS = ['baseRisk', 'windows', 'platformOpen', 'maxTrades', 'dailyStopR', 'dailyTargetR', 'dailyLock',
+        'maxSingleLoss', 'minSizeRisk', 'allowedGrades', 'afterLossGrade', 'blockedModel', 'planModels', 'm15From',
+        'checklistItems', 'requireChecklist', 'flagHalfSize', 'requireGradeFirst'];
     function planClone(v) { return Array.isArray(v) ? v.slice() : v; }
     function planMigrate(saved) {
         var s = Object.assign({}, PLAN_DEFAULTS, saved || {});
         Object.keys(PLAN_DEFAULTS).forEach(function (k) { s[k] = planClone(s[k]); });
         if (!(saved && saved.version >= PLAN_VERSION)) {
-            PLAN_V2_KEYS.forEach(function (k) { s[k] = planClone(PLAN_DEFAULTS[k]); });
+            // keep the H1 rules the user had, for trades before the switch
+            var old = {};
+            PLAN_RULE_KEYS.forEach(function (k) {
+                var v = (saved && saved.version === 2 && saved[k] !== undefined) ? saved[k] : PLAN_H1_DEFAULTS[k];
+                old[k] = planClone(v);
+            });
+            old.afterLossGrade = ''; // removed 27 Nov
+            s.preM15 = old;
+            PLAN_V3_KEYS.forEach(function (k) { s[k] = planClone(PLAN_DEFAULTS[k]); });
             s.version = PLAN_VERSION;
         }
+        if (!s.preM15) s.preM15 = JSON.parse(JSON.stringify(PLAN_H1_DEFAULTS));
+        s.requireChecklist = false; s.requireGradeFirst = false; // removed 7 Dec (Michal)
         if (!Array.isArray(s.allowedGrades)) s.allowedGrades = PLAN_DEFAULTS.allowedGrades.slice();
+        if (!Array.isArray(s.checklistItems)) s.checklistItems = PLAN_DEFAULTS.checklistItems.slice();
+        if (Array.isArray(s.planModels) && s.planModels.indexOf('m15_cont') >= 0) {
+            ['h1_cont', 'h1_rev'].forEach(function (id) { if (s.planModels.indexOf(id) < 0) s.planModels.push(id); });
+        }
         delete s.offGrades;
         return s;
     }
+    // Rules that applied on a given date: the old H1 rules before m15From, the M15 plan after.
+    function planRulesFor(date) {
+        var s = planSettings;
+        if (date && s.m15From && date < s.m15From && s.preM15) return Object.assign({}, s, s.preM15, { isH1: true });
+        return s;
+    }
+    function m15CandleOf(time) {
+        var m = planMin(time); if (m == null) return '';
+        return planFmtMin(m - (m % 15));
+    }
+    function m15ReadChecks() {
+        var out = {};
+        document.querySelectorAll('#m15ChecklistForm input[type=checkbox]').forEach(function (cb) { out[cb.getAttribute('data-item')] = cb.checked; });
+        return out;
+    }
+    function m15CheckScore(t) {
+        if (!t || !t.checks) return null;
+        var items = Object.keys(t.checks);
+        if (!items.length) return null;
+        return { ok: items.filter(function (k) { return t.checks[k]; }).length, n: items.length, missing: items.filter(function (k) { return !t.checks[k]; }) };
+    }
+    function m15RenderChecklistForm() {
+        var root = document.getElementById('m15ChecklistForm'); if (!root) return;
+        var was = m15ReadChecks();
+        root.innerHTML = (planSettings.checklistItems || []).map(function (it) {
+            return '<label style="display:flex; align-items:center; gap:8px; margin:5px 0; cursor:pointer; user-select:none;"><input type="checkbox" data-item="' + planEsc(it) + '"' + (was[it] ? ' checked' : '') + ' style="width:18px; height:18px;"> ' + planEsc(it) + '</label>';
+        }).join('') || '<div style="color:var(--text-secondary); font-size:0.85em;">No checklist items. Add them in Settings → Game plan.</div>';
+    }
+    window.m15CandleOf = m15CandleOf; window.m15ReadChecks = m15ReadChecks; window.m15RenderChecklistForm = m15RenderChecklistForm;
     function planLoadJSON(key, fallback) {
         try { var v = JSON.parse(localStorage.getItem(key) || 'null'); return v == null ? fallback : v; } catch (e) { return fallback; }
     }
@@ -7992,16 +6200,16 @@
     function planGradeName(g) { return g === 'troll' ? 'Troll' : g; }
     function planFmtDate(d) { return typeof formatDate === 'function' ? formatDate(d) : d; }
 
-    function planWindows() {
-        return String(planSettings.windows || '').split(',').map(function (w) {
+    function planWindows(rules) {
+        return String((rules || planSettings).windows || '').split(',').map(function (w) {
             var p = w.trim().split('-'); var a = planMin(p[0]), b = planMin(p[1]);
             return (a != null && b != null) ? { start: a, end: b, label: planFmtMin(a) + '–' + planFmtMin(b) } : null;
         }).filter(Boolean);
     }
-    function planWindowsLabel() { return planWindows().map(function (w) { return w.label; }).join(', '); }
-    function planInWindow(time) {
+    function planWindowsLabel(rules) { return planWindows(rules).map(function (w) { return w.label; }).join(', '); }
+    function planInWindow(time, rules) {
         var m = planMin(time); if (m == null) return null;
-        return planWindows().some(function (w) { return m >= w.start && m <= w.end; });
+        return planWindows(rules).some(function (w) { return m >= w.start && m <= w.end; });
     }
     // Hourly macro bucket for analytics: hh:47 – hh+1:10 counts as the hh:50 macro
     function planMacroBucket(time) {
@@ -8011,9 +6219,9 @@
         if (mi <= 10) return planFmtMin((h - 1) * 60 + 50) + '–' + planFmtMin(h * 60 + 10);
         return 'Outside macros';
     }
-    function planBucketInPlan(label) {
+    function planBucketInPlan(label, rules) {
         var s = planMin(label); if (s == null) return false;
-        return planWindows().some(function (w) { return s >= w.start && s <= w.end; });
+        return planWindows(rules).some(function (w) { return s >= w.start && s <= w.end; });
     }
     function planIsBE(t) { return t.result === 'be_win' || t.result === 'be_loss'; }
     function planIsLoss(t) { return !!t && ((t.rValue || 0) < 0 || t.result === 'loss'); }
@@ -8046,8 +6254,8 @@
     function planSumR(list) { return list.reduce(function (s, t) { return s + (t.rValue || 0); }, 0); }
 
     // Why the day is over before this trade ('' = still open). Uses count and R only.
-    function planDayOverReason(prev) {
-        var s = planSettings, dayR = planSumR(prev);
+    function planDayOverReason(prev, date) {
+        var s = planRulesFor(date || (prev[0] && prev[0].date)), dayR = planSumR(prev);
         if (s.maxTrades > 0 && prev.length >= s.maxTrades) return s.maxTrades + ' trades done';
         if (s.dailyStopR > 0 && dayR <= -Math.abs(s.dailyStopR)) return 'day at ' + planR(dayR) + ' (stop -' + Math.abs(s.dailyStopR) + 'R)';
         if (s.dailyTargetR > 0 && dayR >= Math.abs(s.dailyTargetR)) return 'day at ' + planR(dayR) + ' (target +' + Math.abs(s.dailyTargetR) + 'R)';
@@ -8056,17 +6264,22 @@
 
     // Rules of one trade, without the "earlier break ends the day" rule.
     function planCoreFlags(trade, prev) {
-        var s = planSettings, flags = [];
-        var inW = planInWindow(trade.entryTime);
-        if (inW === false) flags.push('Outside the macros (' + planWindowsLabel() + ')');
+        var s = planRulesFor(trade.date), flags = [];
+        var inW = planInWindow(trade.entryTime, s);
+        if (inW === false) flags.push(s.isH1 ? 'Outside the macros (' + planWindowsLabel(s) + ')' : 'Outside the M15 window (' + planWindowsLabel(s) + ')');
         if (trade.model && trade.model === s.blockedModel) flags.push((MODELS[trade.model] ? MODELS[trade.model].name : trade.model) + ' is off-plan');
+        if (!s.isH1 && trade.model && Array.isArray(s.planModels) && s.planModels.length && s.planModels.indexOf(trade.model) < 0) flags.push((MODELS[trade.model] ? MODELS[trade.model].name : trade.model) + ' is not a setup of the new model');
+        if (!s.isH1 && s.requireChecklist) {
+            var sc = m15CheckScore(trade);
+            if (sc && sc.ok < sc.n) flags.push('M15 checklist ' + sc.ok + '/' + sc.n + ' (missing: ' + sc.missing.join(', ') + ')');
+        }
         var allowed = s.allowedGrades || [];
         if (trade.grade && allowed.length && allowed.indexOf(trade.grade) < 0) {
             flags.push('Grade ' + planGradeName(trade.grade) + ' (only ' + allowed.map(planGradeName).join('/') + ')');
         } else if (s.afterLossGrade && prev.length && planIsLoss(prev[prev.length - 1]) && trade.grade && planGradeRank(trade.grade) > planGradeRank(s.afterLossGrade)) {
             flags.push('Grade ' + planGradeName(trade.grade) + ' after a loss (must be ' + planGradeName(s.afterLossGrade) + ')');
         }
-        var over = planDayOverReason(prev);
+        var over = planDayOverReason(prev, trade.date);
         if (over) flags.push('Trade #' + (prev.length + 1) + ': the day was over (' + over + ')');
         if (s.flagHalfSize && Math.abs(trade.rValue) === 0.5) flags.push('Half size (fixed size or skip)');
         if (s.requireGradeFirst && trade.gradeBeforeEntry === false) flags.push('Grade not written before entry');
@@ -8153,12 +6366,12 @@
 
     // Banner describing a day: trade count, R, whether it is over
     function planDayBanner(date, prev) {
-        var s = planSettings, dayR = planSumR(prev);
-        var over = planDayOverReason(prev);
+        var s = planRulesFor(date), dayR = planSumR(prev);
+        var over = planDayOverReason(prev, date);
         var brokeAt = -1;
         for (var i = 0; i < prev.length; i++) if (planCoreFlags(prev[i], prev.slice(0, i)).length) { brokeAt = i; break; }
         var minSize = planIsMinSizeDay(date);
-        var info = 'Trades ' + prev.length + '/' + s.maxTrades + ' · day ' + planR(dayR) + ' (' + planMoney(dayR * s.baseRisk) + ') · stops -' + s.dailyStopR + 'R / +' + s.dailyTargetR + 'R · macros ' + planWindowsLabel() + ' NY';
+        var info = 'Trades ' + prev.length + '/' + s.maxTrades + ' · day ' + planR(dayR) + ' (' + planMoney(dayR * s.baseRisk) + ') · stops -' + s.dailyStopR + 'R / +' + s.dailyTargetR + 'R · ' + (s.isH1 ? 'macros ' : 'M15 window ') + planWindowsLabel(s) + ' NY';
         var html = '';
         if (over || brokeAt >= 0) {
             html += '<div class="alert" style="margin:10px 0; padding:12px; border-radius:8px; background:#2c3e50; color:#fff;"><strong>🔒 Day over: ' +
@@ -8182,7 +6395,8 @@
             grade: g('tradeGrade').value,
             rValue: parseFloat(g('tradeRValue').value),
             riskDollar: parseFloat(g('tradeRiskDollar').value) || null,
-            gradeBeforeEntry: gf ? gf.checked : undefined
+            gradeBeforeEntry: gf ? gf.checked : undefined,
+            checks: m15ReadChecks()
         };
         if (!draft.date) { el.innerHTML = ''; return; }
         var m = planMin(draft.entryTime);
@@ -8210,7 +6424,7 @@
         if (!grades.length) { alert('Allow at least one grade'); return; }
         var w = v('plan-windows').value.trim();
         if (w && !String(w).split(',').every(function (x) { var p = x.trim().split('-'); return planMin(p[0]) != null && planMin(p[1]) != null; })) {
-            alert('Macro windows must look like 07:47-08:10, 09:47-10:10'); return;
+            alert('Time windows must look like 08:30-11:45 (several: 08:30-10:00, 10:30-11:45)'); return;
         }
         planSettings.baseRisk = br;
         planSettings.allowedGap = num('plan-gap', PLAN_DEFAULTS.allowedGap, true);
@@ -8226,18 +6440,18 @@
         planSettings.afterLossGrade = v('plan-afterLoss').value;
         planSettings.blockedModel = v('plan-blockedModel').value;
         planSettings.flagHalfSize = v('plan-halfSize').checked;
-        planSettings.requireGradeFirst = v('plan-gradeFirst').checked;
         var goal = parseInt(v('plan-goal').value, 10); planSettings.streakGoal = goal > 0 ? goal : 15;
         planSettings.streakStart = v('plan-streakStart').value || '';
+        planSettings.m15From = v('plan-m15From').value || PLAN_DEFAULTS.m15From;
         planSettings.version = PLAN_VERSION;
         planPersist(); planRenderAll();
         var s = document.getElementById('plan-saved'); if (s) { s.textContent = '✓ Saved'; setTimeout(function () { s.textContent = ''; }, 1500); }
     }
     function planResetSettings() {
-        if (!confirm('Reset all game plan settings to the 25 Nov plan ($200 risk, 3 trades, ±2R, $450 lock, A/B only, 07:50/09:50/10:50 macros)?')) return;
-        var keepGap = planSettings.allowedGap;
+        if (!confirm('Reset the M15 game plan settings to the 7 Dec defaults ($150 risk, 3 trades, ±2R, $350 lock, A/B only)? Your checklist items and the old H1 rules for past trades are kept.')) return;
+        var keepGap = planSettings.allowedGap, keepOld = planSettings.preM15, keepList = planSettings.checklistItems, keepStreak = planSettings.streakStart;
         planSettings = planMigrate(null);
-        planSettings.allowedGap = keepGap;
+        planSettings.allowedGap = keepGap; planSettings.preM15 = keepOld; planSettings.checklistItems = keepList; planSettings.streakStart = keepStreak;
         planPersist(); planRenderAll();
     }
     window.planSaveSettings = planSaveSettings; window.planResetSettings = planResetSettings;
@@ -8272,7 +6486,7 @@
             field('Max risk on minimum size day ($)', 'plan-minRisk', s.minSizeRisk) +
             '</div>' +
             '<h3 style="margin:14px 0 8px;">Time (NY)</h3><div class="input-row">' +
-            field('Macro windows (entries allowed)', 'plan-windows', s.windows, 'text') +
+            field('M15 window (entries allowed)', 'plan-windows', s.windows, 'text') +
             field('Platform opens', 'plan-open', s.platformOpen, 'time') +
             '</div>' +
             '<h3 style="margin:14px 0 8px;">Day stops</h3><div class="input-row">' +
@@ -8288,13 +6502,13 @@
             field('Clean days in a row goal', 'plan-goal', s.streakGoal || 15, 'number', 'step="1" min="1"') +
             '</div><div class="input-row">' +
             field('Streak counts from', 'plan-streakStart', s.streakStart || '', 'date') +
+            field('M15 model from (older trades use the old H1 rules)', 'plan-m15From', s.m15From || '', 'date') +
             '</div>' +
             check('plan-halfSize', s.flagHalfSize, 'Half-size trades (±0.5R) count as a rule break') +
-            check('plan-gradeFirst', s.requireGradeFirst, 'Require "grade written before entry" on new trades') +
             '<div style="margin-top:14px;"><button class="btn" style="width:auto; padding:10px 22px;" onclick="planSaveSettings()">Save game plan</button> ' +
-            '<button class="btn" style="width:auto; padding:10px 22px; background:linear-gradient(135deg,#95a5a6,#7f8c8d);" onclick="planResetSettings()">Reset to 25 Nov plan</button> ' +
+            '<button class="btn" style="width:auto; padding:10px 22px; background:linear-gradient(135deg,#95a5a6,#7f8c8d);" onclick="planResetSettings()">Reset to 7 Dec M15 plan</button> ' +
             '<span id="plan-saved" style="color:#27ae60; font-weight:600;"></span></div>' +
-            '<p style="font-size:0.85em; color:var(--text-secondary); margin-top:10px;">Change these only outside the session (evening or weekend). A trade is on plan when it is inside a macro window, an allowed grade (and an ' + planEsc(planGradeName(s.afterLossGrade || 'allowed grade')) + ' after a loss), not the off-plan model, full size, and the day is not over yet. ' +
+            '<p style="font-size:0.85em; color:var(--text-secondary); margin-top:10px;">Change these only outside the session (evening or weekend). A trade is on plan when it is one of the four setups, inside the window, an allowed grade, full size, and the day is not over yet. Trades before ' + planEsc(planFmtDate(s.m15From)) + ' are checked against the old H1 rules. ' +
             'The day is over at ' + s.maxTrades + ' trades, -' + s.dailyStopR + 'R, +' + s.dailyTargetR + 'R, or as soon as one rule is broken. The day after a broken day is a minimum size day.</p>';
     }
     window.planRenderSettings = planRenderSettings;
@@ -8414,7 +6628,7 @@
     window.planRenderStreak = planRenderStreak;
 
     // ── Not taken setups ─────────────────────────────────
-    var PLAN_WOULD = { win: { label: '🟢 Would have won', r: 1 }, loss: { label: '🔴 Would have lost', r: -1 }, be: { label: '🟡 Would have been BE', r: 0 }, unknown: { label: '❔ Not sure', r: null } };
+    var PLAN_WOULD = { win: { label: '🟢 Would have won', r: 0.8 }, loss: { label: '🔴 Would have lost', r: -1 }, be: { label: '🟡 Would have been BE', r: 0 }, unknown: { label: '❔ Not sure', r: null } };
     function planAddSkip() {
         var g = function (id) { return document.getElementById(id); };
         var rec = {
@@ -8452,17 +6666,17 @@
         var sel = function (id, opts, cur) {
             return '<select id="' + id + '" style="' + inputStyle + '">' + opts.map(function (o) { return '<option value="' + planEsc(o[0]) + '"' + (o[0] === cur ? ' selected' : '') + '>' + planEsc(o[1]) + '</option>'; }).join('') + '</select>';
         };
-        var models = Object.keys(MODELS).map(function (id) { return [id, MODELS[id].name]; });
+        var models = Object.keys(MODELS).filter(function (id) { return !MODELS[id].retired; }).map(function (id) { return [id, MODELS[id].name]; });
         var today = planToday(), month = today.slice(0, 7);
         var mList = skippedSetups.filter(function (x) { return (x.date || '').slice(0, 7) === month; });
         var ms = planSkipStats(mList), as = planSkipStats(skippedSetups);
         var rows = skippedSetups.slice(0, 15).map(function (x) {
-            var inW = planInWindow(x.time);
+            var inW = planInWindow(x.time, planRulesFor(x.date));
             var wd = PLAN_WOULD[x.would] || PLAN_WOULD.unknown;
             return '<div style="display:flex; justify-content:space-between; align-items:center; gap:10px; padding:9px 0; border-bottom:1px solid var(--border-color); flex-wrap:wrap;">' +
                 '<div><strong style="color:var(--text-primary);">' + planFmtDate(x.date) + (x.time ? ' ' + planEsc(x.time) : '') + '</strong> · ' +
                 planEsc((x.direction || '').toUpperCase()) + ' · ' + planEsc(MODELS[x.model] ? MODELS[x.model].name : (x.model || '')) + ' · ' + planEsc(planGradeName(x.grade || '')) +
-                (inW === false ? ' <span style="font-size:0.8em; color:#f39c12;">(outside the macros)</span>' : '') +
+                (inW === false ? ' <span style="font-size:0.8em; color:#f39c12;">(outside the window)</span>' : '') +
                 (x.reason ? '<div style="font-size:0.85em; color:var(--text-secondary);">' + planEsc(x.reason) + '</div>' : '') + '</div>' +
                 '<div style="display:flex; align-items:center; gap:10px;"><span style="font-weight:600;">' + wd.label + '</span>' +
                 '<button class="delete-btn" style="padding:4px 10px;" onclick="planDeleteSkip(' + x.id + ')">✕</button></div></div>';
@@ -8480,13 +6694,13 @@
             '<div class="input-group"><label>Time (NY)</label><input type="time" id="skip-time" value="' + planEsc(pv.time || now.toTimeString().slice(0, 5)) + '" style="' + inputStyle + '"></div>' +
             '<div class="input-group"><label>Direction</label>' + sel('skip-direction', [['long', '📈 LONG'], ['short', '📉 SHORT']], pv.direction || 'long') + '</div>' +
             '</div><div class="input-row">' +
-            '<div class="input-group"><label>Model</label>' + sel('skip-model', models, pv.model || (models[0] ? models[0][0] : '')) + '</div>' +
+            '<div class="input-group"><label>Setup</label>' + sel('skip-model', models, pv.model || (models[0] ? models[0][0] : '')) + '</div>' +
             '<div class="input-group"><label>Grade</label>' + sel('skip-grade', [['A', 'A'], ['B', 'B'], ['C', 'C'], ['troll', 'Troll']], pv.grade || 'B') + '</div>' +
             '<div class="input-group"><label>What it did</label>' + sel('skip-would', Object.keys(PLAN_WOULD).map(function (k) { return [k, PLAN_WOULD[k].label]; }), pv.would || 'unknown') + '</div>' +
             '</div>' +
-            '<div class="input-group"><label>Why not taken</label><input type="text" id="skip-reason" value="' + planEsc(pv.reason || '') + '" placeholder="e.g. day over at 3 trades, B after a loss, felt angry" style="' + inputStyle + '"></div>' +
+            '<div class="input-group"><label>Why not taken</label><input type="text" id="skip-reason" value="' + planEsc(pv.reason || '') + '" placeholder="e.g. day over at 3 trades, checklist not complete, felt angry" style="' + inputStyle + '"></div>' +
             '<button class="btn" onclick="planAddSkip()">Log not-taken setup</button>' +
-            '<div style="margin-top:14px;">' + (rows || '<div class="no-data">No skipped setups yet. Log every setup you see in the macros but don\'t take.</div>') + '</div>';
+            '<div style="margin-top:14px;">' + (rows || '<div class="no-data">No skipped setups yet. Log every M15 setup you see in your window but don\'t take.</div>') + '</div>';
     }
     window.planRenderSkips = planRenderSkips;
 
@@ -8494,7 +6708,7 @@
     function planRenderPerf(list) {
         var set = function (id, html) { var el = document.getElementById(id); if (el) el.innerHTML = html; };
         if (!list || !list.length) {
-            ['perf-discipline', 'perf-byWindow', 'perf-byTradeNum', 'perf-byPrev'].forEach(function (id) { set(id, '<div class="no-data">No trades yet</div>'); });
+            ['perf-discipline', 'perf-byWindow', 'perf-bySetup', 'perf-byTradeNum', 'perf-byPrev'].forEach(function (id) { set(id, '<div class="no-data">No trades yet</div>'); });
             return;
         }
         var seen = {}; list = list.filter(function (t) { var k = String(t.batchId || t.id); if (seen[k]) return false; seen[k] = true; return true; });
@@ -8507,12 +6721,26 @@
         };
         set('perf-discipline', renderPerfBreakdown(groupBy(function (c) { return c.flags.length ? '⚠️ Off plan' : '🧭 On plan'; })));
         set('perf-byWindow', renderPerfBreakdown(groupBy(function (c) {
-            var b = planMacroBucket(c.t.entryTime);
-            return planBucketInPlan(b) ? b + ' ⭐ plan' : b;
+            var r = planRulesFor(c.t.date);
+            if (r.isH1) { var b = planMacroBucket(c.t.entryTime); return 'Old H1 · ' + b; }
+            var cdl = m15CandleOf(c.t.entryTime);
+            return cdl ? cdl + ' candle' + (planInWindow(c.t.entryTime) ? '' : ' (outside window)') : 'No entry time';
         }, function (a, b) {
-            var ma = planMin(a), mb = planMin(b);
+            var ha = a.indexOf('Old H1') === 0, hb = b.indexOf('Old H1') === 0;
+            if (ha !== hb) return ha ? 1 : -1;
+            var ma = planMin(a.replace('Old H1 · ', '')), mb = planMin(b.replace('Old H1 · ', ''));
             if (ma == null) return 1; if (mb == null) return -1; return ma - mb;
         })));
+        (function () {
+            var SET = { m15_cont: ['M15', 'Continuation'], m15_rev: ['M15', 'Reversal'], h1_cont: ['H1', 'Continuation'], h1_rev: ['H1', 'Reversal'] };
+            var nw = ctx.filter(function (c) { return SET[c.t.model]; });
+            if (!nw.length) { set('perf-bySetup', '<div class="no-data">No trades with the new setups yet</div>'); return; }
+            var grp = function (fn) { var g = {}; nw.forEach(function (c) { var k = fn(c); (g[k] = g[k] || []).push(c.t); }); return Object.keys(g).sort().map(function (k) { return { label: k, trades: g[k] }; }); };
+            set('perf-bySetup',
+                renderPerfBreakdown(grp(function (c) { return MODELS[c.t.model] ? MODELS[c.t.model].name : c.t.model; })) +
+                '<h3 style="margin:16px 0 8px; font-size:1em;">M15 vs H1</h3>' + renderPerfBreakdown(grp(function (c) { return SET[c.t.model][0]; })) +
+                '<h3 style="margin:16px 0 8px; font-size:1em;">Continuation vs Reversal</h3>' + renderPerfBreakdown(grp(function (c) { return SET[c.t.model][1]; })));
+        })();
         set('perf-byTradeNum', renderPerfBreakdown(groupBy(function (c) {
             var max = planSettings.maxTrades || 3;
             return c.n > max ? 'Trade #' + (max + 1) + '+ of the day' : 'Trade #' + c.n + ' of the day';
@@ -8526,6 +6754,7 @@
     window.planRenderPerf = planRenderPerf;
 
     function planRenderAll() {
+        try { m15RenderChecklistForm(); } catch (e) {}
         planRenderCheck();
         planLiveCheck();
         if (typeof updatePerformanceTab === 'function') { try { updatePerformanceTab(); } catch (e) {} }
@@ -8537,6 +6766,11 @@
             var el = document.getElementById(id);
             if (el) { el.addEventListener('change', planLiveCheck); el.addEventListener('input', planLiveCheck); }
         });
+        m15RenderChecklistForm();
+        var clf = document.getElementById('m15ChecklistForm');
+        if (clf) clf.addEventListener('change', planLiveCheck);
+        var rv = document.getElementById('tradeRValue'); if (rv && rv.value === '') rv.value = '0.8';
+        if (typeof generateModelOptions === 'function') { try { generateModelOptions(); } catch (e) {} }
         setTimeout(function () { planRenderCheck(); planLiveCheck(); if (typeof displayTrades === 'function') { try { displayTrades(); } catch (e) {} } }, 300);
         if (typeof updateDisplay === 'function' && !updateDisplay.__plan) {
             var orig = updateDisplay;
