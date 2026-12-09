@@ -463,7 +463,7 @@ function windows() { return String(S().windows || '').split(',').map(w => { cons
 function inWin(time) { const m = mins(time); if (m == null) return null; const w = windows(); return !w.length || w.some(x => m >= x[0] && m <= x[1]); }
 function dayOver(prev) {
   const s = S(), r = sumR(prev);
-  if (prev.length >= s.maxTrades) return s.maxTrades + ' trades done';
+  if (prev.filter(t => !isBE(t)).length >= s.maxTrades) return s.maxTrades + ' trades done (BE not counted)';
   if (r <= -Math.abs(s.stopR) + 1e-9) return 'day at ' + fR(r);
   if (r >= Math.abs(s.targetR) - 1e-9) return 'day at ' + fR(r);
   return '';
@@ -587,7 +587,7 @@ function draftCheck() {
   const prev = dayList(date).filter(t => m == null || mins(t.entryTime) == null || mins(t.entryTime) <= m);
   const draft = { id: Date.now(), date, entryTime: $('#fEntry').value, model: F.setup, grade: F.grade, rValue: rFor(F.res), result: F.res };
   const f = flags(draft, prev);
-  const head = 'Trade #' + (prev.length + 1) + ' of ' + S().maxTrades + ' · day so far ' + fR(sumR(prev));
+  const nBE = prev.filter(isBE).length, head = 'Trade #' + (prev.length - nBE + 1) + ' of ' + S().maxTrades + (nBE ? ' (+' + nBE + ' BE not counted)' : '') + ' · day so far ' + fR(sumR(prev));
   out.innerHTML = f.length
     ? '<div class="note bad"><b>This breaks your plan</b><ul>' + f.map(x => '<li>' + esc(x) + '</li>').join('') + '</ul><div class="small" style="margin-top:6px">' + esc(head) + '. Log it anyway, then stop for the day.</div></div>'
     : '<div class="note ok"><b>On plan.</b> <span class="small">' + esc(head) + '</span></div>';
@@ -648,11 +648,11 @@ function renderToday() {
   let cum = 0;
   const pins = day.map((t, i) => { cum += rOf(t); const c = resC(t); return '<div class="pin" style="left:' + pos(cum) + '%;background:var(--' + (c === 'w' ? 'win' : c === 'l' ? 'loss' : 'be') + ');color:' + (c === 'l' ? '#fff' : '#06222a') + ';z-index:' + (i + 2) + '">' + (i + 1) + '</div>'; }).join('');
   const ticks = [-s.stopR, -1, 0, 1, s.targetR].filter((v, i, a) => a.indexOf(v) === i).map(v => '<span class="tick" style="left:' + pos(v) + '%">' + (v === 0 ? '0' : fR(v).replace('.00', '')) + '</span>').join('');
-  const slots = Array.from({ length: s.maxTrades }, (_, i) => { const t = day[i]; return t ? '<div class="slot ' + resC(t) + '">#' + (i + 1) + '<br>' + (isBE(t) ? 'BE' : fR(rOf(t)).replace('R', '')) + '</div>' : '<div class="slot">#' + (i + 1) + '</div>'; }).join('');
+  const dBE = day.filter(isBE).length, slots = Array.from({ length: s.maxTrades + dBE }, (_, i) => { const t = day[i]; return t ? '<div class="slot ' + resC(t) + '">#' + (i + 1) + '<br>' + (isBE(t) ? 'BE' : fR(rOf(t)).replace('R', '')) + '</div>' : '<div class="slot">#' + (i + 1) + '</div>'; }).join('');
   const toStop = Math.max(0, s.stopR + r), toTgt = Math.max(0, s.targetR - r);
   $('#tMeter').innerHTML = '<div><div class="bigR ' + cls(r) + '">' + fR(r) + '</div><div class="small mute" style="margin-top:10px">' + toStop.toFixed(2) + 'R to the −' + s.stopR + 'R stop<br>' + toTgt.toFixed(2) + 'R to the +' + s.targetR + 'R target</div></div>' +
     '<div class="track"><div class="rail2"></div><div class="zero"></div>' + ticks + pins + (day.length ? '<span class="now ' + cls(r) + '" style="left:' + pos(r) + '%">' + fR(r) + '</span>' : '<span class="now mute" style="left:50%">No trades yet</span>') + '</div>' +
-    '<div><div class="slots">' + slots + '</div><div class="small mute" style="margin-top:6px">' + day.length + ' of ' + s.maxTrades + ' trades</div></div>';
+    '<div><div class="slots">' + slots + '</div><div class="small mute" style="margin-top:6px">' + (day.length - dBE) + ' of ' + s.maxTrades + ' trades' + (dBE ? ' + ' + dBE + ' BE (not counted)' : '') + '</div></div>';
   $('#tList').innerHTML = day.length ? day.map(t => tradeRow(t)).join('') : '<p class="mute">Nothing logged for this day.</p>';
   // skipped
   const sk = D.skippedSetups.filter(x => x.date === date);
