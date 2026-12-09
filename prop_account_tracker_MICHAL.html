@@ -299,7 +299,7 @@ details summary{cursor:pointer;font-weight:600;min-height:36px;display:flex;alig
     <div class="card"><h2>Game plan</h2>
       <div class="row"><div class="fld"><label class="f" for="gMax">Max trades a day</label><input type="number" id="gMax" min="1" step="1"></div><div class="fld"><label class="f" for="gStop">Day ends at −R</label><input type="number" id="gStop" step="0.5"></div><div class="fld"><label class="f" for="gTgt">Day ends at +R</label><input type="number" id="gTgt" step="0.5"></div></div>
       <div class="fld"><label class="f" for="gWin">Win closes at (R)</label><input type="number" id="gWin" step="0.05"></div>
-      <div class="fld"><label class="f" for="gWin2">Entry windows (NY), comma separated</label><input type="text" id="gWin2" placeholder="08:30-11:45"></div>
+      <div class="fld"><label class="f" for="gWin2">Entry windows (NY), comma separated</label><input type="text" id="gWin2" placeholder="empty = no time check, e.g. 09:44-10:15, 10:44-11:15"></div>
       <div class="fld"><label class="f">Allowed grades</label><div class="row" id="gGrades"></div></div>
       <div class="row"><div class="fld"><label class="f" for="gNew">New model from</label><input type="date" id="gNew"></div><div class="fld"><label class="f" for="gStreak">Clean-day streak from</label><input type="date" id="gStreak"></div><div class="fld"><label class="f" for="gGoal">Streak goal (days)</label><input type="number" id="gGoal" min="1"></div></div>
       <button class="btn pri" id="gSave">Save game plan</button> <span id="gSaved" class="pos"></span>
@@ -307,7 +307,9 @@ details summary{cursor:pointer;font-weight:600;min-height:36px;display:flex;alig
     <div class="grid" style="align-content:start">
       <div class="card"><h2>Google Drive sync</h2><p class="small"><span class="dot" id="dDot"></span><span id="dStatus">Not enabled</span></p><p class="mute small">Same Drive file as v13 (r_trading_journal.json), so all your history and screenshots come with you.</p>
         <div class="row"><button class="btn pri" id="dConnect">Connect Google Drive</button><button class="btn" id="dLoad">Load from Drive</button><button class="btn" id="dSave">Save to Drive</button><button class="btn" id="dOff">Disable sync</button></div></div>
-      <div class="card"><h2>Screenshots</h2><p class="mute small">Old versions lost screenshots when a save used the browser copy of your trades, which has no pictures. V2 never does that. This button looks through the saved versions of your journal in Drive and puts back any screenshot it finds.</p><button class="btn" id="rBtn">Recover screenshots from Drive history</button><p class="small" id="rOut" style="margin-bottom:0"></p></div>
+      <div class="card"><h2>Screenshots</h2><p class="mute small">Old versions lost screenshots when a save used the browser copy of your trades, which has no pictures. V2 never does that. This button looks through the saved versions of your journal in Drive and puts back any screenshot it finds.</p><button class="btn" id="rBtn">Recover screenshots from Drive history</button><p class="small" id="rOut"></p>
+        <h3>Import from your folders</h3><p class="mute small">Pick your screenshot files or a whole folder. Names like "December1 1.png" (month, day, trade number of that day) are matched to that day's trades in time order. "Mar18 123" or "August21 1 2" go on trades 1, 2 and 3. Each picture is saved as its own file in a Drive folder "R Journal screenshots", so the journal file stays small.</p>
+        <div class="row"><button class="btn pri" id="biFiles">Pick screenshot files</button><button class="btn" id="biDir">Pick a folder</button><input type="file" id="biIn1" accept="image/*" multiple hidden><input type="file" id="biIn2" webkitdirectory multiple hidden></div></div>
       <div class="card"><h2>Discord</h2><div class="fld"><label class="f" for="wUrl">Trades webhook</label><input type="url" id="wUrl" placeholder="https://discord.com/api/webhooks/..."></div><div class="row"><button class="btn pri" id="wSave">Save</button><button class="btn" id="wTest">Send test</button><span id="wOut" class="small" style="align-self:center"></span></div><p class="mute small">Each trade posts under its setup name.</p></div>
       <div class="card"><h2>Backup</h2><div class="row"><button class="btn" id="bExp">Download backup (JSON)</button><button class="btn" id="bImp">Restore backup</button><input type="file" id="bFile" accept=".json,application/json" hidden></div><p class="mute small">Backups from v13 load here too.</p></div>
       <div class="card"><h2>Look</h2><div class="seg" id="thSeg"><button data-v="dark">Dark</button><button data-v="light">Light</button></div></div>
@@ -335,7 +337,7 @@ const NEW_NAMES = { m15_cont: 'M15 Continuation', m15_rev: 'M15 Revy', h1_cont: 
 const SHORT = { m15_cont: 'M15 Cont', m15_rev: 'M15 Revy', h1_cont: 'H1 Cont', h1_rev: 'H1 Revy' };
 const ACC_ID = 'acc_1772714182759';
 const PC_START = '2026-12-01';
-const DEF = { risk: 300, lock: 600, maxTrades: 3, stopR: 2, targetR: 2, winR: 0.8, gap: 100, maxLoss: 375, windows: '08:30-11:45', grades: ['A', 'B'], newFrom: '2026-12-07', streakStart: '2026-12-07', streakGoal: 15 };
+const DEF = { risk: 300, lock: 600, maxTrades: 3, stopR: 2, targetR: 2, winR: 0.8, gap: 100, maxLoss: 375, windows: '', grades: ['A', 'B'], newFrom: '2026-12-07', streakStart: '2026-12-07', streakGoal: 15 };
 const EV_DEF = { size: 150000, target: 9000, dd: 4500, cons: 40, minDays: 5, lockAt: null, status: 'active', end: '', adj: {} };
 
 function nyNow() {
@@ -393,6 +395,7 @@ function normV(v) {
   v = v && typeof v === 'object' ? v : {};
   const s = Object.assign({}, DEF, v.settings || {});
   if (!Array.isArray(s.grades)) s.grades = DEF.grades.slice();
+  if (s.windows === '08:30-11:45') s.windows = ''; // old placeholder, never his real window
   let evals = Array.isArray(v.evals) ? v.evals : null;
   if (!evals) {
     const st = nyNow().date;
@@ -611,6 +614,7 @@ async function addTrade() {
     direction: F.dir, model: F.setup, grade: F.grade, riskSize: 1, rValue: r, pnl: r * 100, date, entryTime: $('#fEntry').value, exitTime: $('#fExit').value,
     screenshot: F.shot, note: $('#fNote').value.trim(), excludeFromStats: $('#fExcl').checked,
     m15Candle: (() => { const m = mins($('#fEntry').value); return m == null ? '' : hm(m - m % 15); })(), timestamp: new Date().toISOString() };
+  if (F.shot && canDrive()) { try { t.shotId = await uploadShot(F.shot, t.date + ' ' + (t.entryTime || '') + ' ' + mName(t.model)); t.screenshot = null; } catch (e) { console.warn('Screenshot upload failed, kept in journal', e); } }
   D.trades.push(t);
   save();
   postDiscord(t);
@@ -624,7 +628,8 @@ async function addTrade() {
 let view = 'today', selEval = null, calMode = 'new', calUnit = 'r', calMonth = null, sRange = 'new', hLimit = 40;
 function tradeRow(t, opts = {}) {
   const f = t.date >= S().newFrom ? flags(t) : [];
-  const shot = t.screenshot ? '<img class="thumb" data-shot="' + esc(t.id) + '" src="' + t.screenshot + '" alt="Screenshot">' : '';
+  const shot = t.screenshot ? '<img class="thumb" data-shot="' + esc(t.id) + '" src="' + t.screenshot + '" alt="Screenshot">'
+    : t.shotId ? '<img class="thumb" data-shot="' + esc(t.id) + '" data-sid="' + esc(t.shotId) + '" src="' + (SHOTS[t.shotId] || BLANK) + '" alt="Screenshot">' : '';
   return '<div class="tr"><div class="res ' + resC(t) + '">' + (isBE(t) ? 'BE' : fR(rOf(t)).replace('R', '')) + '</div>' +
     '<div><div><b>' + esc(mName(t.model)) + '</b> · ' + esc((t.direction || '').toUpperCase()) + ' · <span class="nw">' + esc(t.entryTime || '--:--') + (t.exitTime ? '–' + esc(t.exitTime) : '') + '</span>' + (opts.date ? ' · ' + esc(fmtDay(t.date)) : '') + '</div>' +
     '<div class="small" style="display:flex;gap:6px;flex-wrap:wrap;margin-top:3px">' + (t.grade ? '<span class="tag">' + esc(t.grade === 'troll' ? 'Troll' : t.grade) + '</span>' : '') +
@@ -635,7 +640,7 @@ function tradeRow(t, opts = {}) {
 function renderToday() {
   const s = S(), date = $('#tDate').value || nyNow().date, day = dayList(date), r = sumR(day), isToday = date === nyNow().date;
   $('#tTitle').textContent = isToday ? 'Today' : fmtDay(date);
-  $('#tSub').textContent = fmtLong(date) + ' · windows ' + s.windows + ' NY · max ' + s.maxTrades + ' trades · day ends at −' + s.stopR + 'R or +' + s.targetR + 'R';
+  $('#tSub').textContent = fmtLong(date) + (s.windows ? ' · windows ' + s.windows + ' NY' : '') + ' · max ' + s.maxTrades + ' trades · day ends at −' + s.stopR + 'R or +' + s.targetR + 'R';
   const over = dayOver(day), broke = day.findIndex((t, i) => coreFlags(t, day.slice(0, i)).length);
   $('#tLock').innerHTML = (over || broke >= 0) && date >= s.newFrom ? '<div class="lockbar"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg><span>Day over: ' + esc(over || 'rule broken on trade #' + (broke + 1)) + '. Lock the accounts and close the platform. Watching is fine.</span></div>' : '';
   // meter
@@ -840,7 +845,7 @@ function editDialog(id) {
     '<div class="row"><div class="fld"><label class="f" for="eR">Result</label><select id="eR">' + opt([['win', 'Win'], ['loss', 'Loss'], ['be_win', 'BE (was winning)'], ['be_loss', 'BE (was losing)']], t.result) + '</select></div><div class="fld"><label class="f" for="eRv">R</label><input type="number" step="0.05" id="eRv" value="' + esc(t.rValue) + '"></div><div class="fld"><label class="f" for="eG">Grade</label><select id="eG">' + opt([['A', 'A'], ['B', 'B'], ['C', 'C'], ['troll', 'Troll']], t.grade) + '</select></div></div>' +
     '<div class="row"><div class="fld"><label class="f" for="eDt">Date</label><input type="date" id="eDt" value="' + esc(t.date) + '"></div><div class="fld"><label class="f" for="eE">Entry</label><input type="time" id="eE" value="' + esc(t.entryTime || '') + '"></div><div class="fld"><label class="f" for="eX">Exit</label><input type="time" id="eX" value="' + esc(t.exitTime || '') + '"></div></div>' +
     '<div class="fld"><label class="f" for="eN">Note</label><input type="text" id="eN" value="' + esc(t.note || '') + '"></div>' +
-    '<div class="fld"><label class="f" for="eS">Screenshot</label><input type="file" id="eS" accept="image/*">' + (t.screenshot ? '<label class="chk small"><input type="checkbox" id="eSx"> Remove the current screenshot</label>' : '') + '</div>' +
+    '<div class="fld"><label class="f" for="eS">Screenshot</label><input type="file" id="eS" accept="image/*">' + (t.screenshot || t.shotId ? '<label class="chk small"><input type="checkbox" id="eSx"> Remove the current screenshot</label>' : '') + '</div>' +
     '<label class="chk small"><input type="checkbox" id="eEx"' + (t.excludeFromStats ? ' checked' : '') + '> Keep out of win rate and R stats</label>' +
     '<div class="row" style="justify-content:space-between;margin-top:12px"><button class="btn dan" id="eDel">Delete trade</button><div class="row"><button class="btn" id="eC">Cancel</button><button class="btn pri" id="eOk">Save</button></div></div>', d => {
     const g = s => d.querySelector(s);
@@ -849,11 +854,12 @@ function editDialog(id) {
     g('#eDel').onclick = async () => { if (await ask('Delete this trade? This cannot be undone.', 'Delete', true)) { const k = String(t.batchId || t.id); D.trades = D.trades.filter(x => String(x.batchId || x.id) !== k); if (DEMO) renderAll(); else save(); toast('Trade deleted'); } };
     g('#eOk').onclick = async () => {
       const file = g('#eS').files[0];
-      const shot = file ? await compress(file) : (g('#eSx') && g('#eSx').checked ? null : t.screenshot);
-      if (shot === undefined && !file) { /* keep whatever Drive has */ }
+      let shot = file ? await compress(file) : (g('#eSx') && g('#eSx').checked ? null : t.screenshot);
+      let sid = g('#eSx') && g('#eSx').checked ? null : t.shotId;
+      if (file && canDrive()) { try { sid = await uploadShot(shot, t.date + ' ' + (t.entryTime || '')); shot = null; } catch (e) { sid = null; } } else if (file) sid = null;
       const rv = parseFloat(g('#eRv').value);
       const k = String(t.batchId || t.id);
-      D.trades.filter(x => String(x.batchId || x.id) === k).forEach(x => Object.assign(x, { model: g('#eM').value, direction: g('#eD').value, result: g('#eR').value, rValue: isNaN(rv) ? 0 : rv, pnl: (isNaN(rv) ? 0 : rv) * 100, grade: g('#eG').value, date: g('#eDt').value || x.date, entryTime: g('#eE').value, exitTime: g('#eX').value, note: g('#eN').value.trim(), excludeFromStats: g('#eEx').checked, screenshot: shot }));
+      D.trades.filter(x => String(x.batchId || x.id) === k).forEach(x => Object.assign(x, { model: g('#eM').value, direction: g('#eD').value, result: g('#eR').value, rValue: isNaN(rv) ? 0 : rv, pnl: (isNaN(rv) ? 0 : rv) * 100, grade: g('#eG').value, date: g('#eDt').value || x.date, entryTime: g('#eE').value, exitTime: g('#eX').value, note: g('#eN').value.trim(), excludeFromStats: g('#eEx').checked, screenshot: shot, shotId: sid || null }));
       closeDlg(); if (DEMO) renderAll(); else save(); toast('Trade saved');
     };
   });
@@ -881,6 +887,7 @@ function renderAll() {
   $('#sSetup').innerHTML = NEW.map(id => '<option value="' + id + '">' + esc(mFull(id)) + '</option>').join('');
   ({ today: renderToday, evals: renderEvals, calendar: renderCal, stats: renderStats, trades: renderTrades, money: renderMoney, prefs: renderPrefs })[view]();
   if (view === 'today') draftCheck();
+  hydrateShots();
 }
 function go(v) {
   if (!document.getElementById('v-' + v)) v = 'today';
@@ -994,16 +1001,116 @@ async function recoverShots() {
     const before = D.trades.filter(t => t.screenshot).length;
     const lr = await gapi.client.request({ path: '/drive/v3/files/' + id + '/revisions', params: { fields: 'revisions(id,modifiedTime,size)', pageSize: 1000 } });
     const revs = (lr.result.revisions || []).slice().reverse();
-    let i = 0, read = 0, skipped = 0;
+    let i = 0, read = 0, skipped = 0, withPics = 0, newestPic = '';
     for (const rv of revs) {
       i++; out.textContent = 'Checking saved version ' + i + ' of ' + revs.length + ' (' + new Date(rv.modifiedTime).toLocaleDateString('en-GB') + ')…';
       if (!missing()) break;
-      try { const data = await readDrive(id, rv.id); read++; keepShots(data); } catch (e) { skipped++; }
+      try { const data = await readDrive(id, rv.id); read++; const k = (data.trades || []).filter(t => t && t.screenshot).length; if (k) { withPics++; if (!newestPic) newestPic = new Date(rv.modifiedTime).toLocaleDateString('en-GB'); } keepShots(data); } catch (e) { skipped++; }
     }
     const got = D.trades.filter(t => t.screenshot).length - before;
-    out.textContent = 'Checked ' + read + ' saved versions in Drive (' + skipped + ' too old for Google to keep). Recovered ' + got + ' screenshot' + (got === 1 ? '' : 's') + '. ' + D.trades.filter(t => t.screenshot).length + ' trades have a screenshot now.';
+    out.textContent = 'Checked ' + read + ' saved versions in Drive (' + skipped + ' too old for Google to keep). ' + (withPics ? withPics + ' of them had screenshots (newest ' + newestPic + '). ' : 'None of them had any screenshots in them. ') + 'Recovered ' + got + ' screenshot' + (got === 1 ? '' : 's') + '. ' + D.trades.filter(t => t.screenshot).length + ' trades have a screenshot now.';
     if (got) { saveLocal(); await syncDrive(); renderAll(); }
   } catch (e) { out.textContent = 'Recovery failed: ' + e.message; }
+}
+// ───────── screenshots as separate Drive files ─────────
+const BLANK = 'data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==';
+const SHOTS = {}, SHOT_LOADING = {};
+const canDrive = () => useDrive && driveLoaded && !!accessToken && !DEMO;
+async function shotFolder() {
+  if (shotFolder.id) return shotFolder.id;
+  const q = "name='R Journal screenshots' and mimeType='application/vnd.google-apps.folder' and trashed=false";
+  const r = await gapi.client.drive.files.list({ q, fields: 'files(id)', spaces: 'drive' });
+  if (r.result.files && r.result.files.length) return (shotFolder.id = r.result.files[0].id);
+  const c = await gapi.client.drive.files.create({ resource: { name: 'R Journal screenshots', mimeType: 'application/vnd.google-apps.folder' }, fields: 'id' });
+  return (shotFolder.id = c.result.id);
+}
+async function uploadShot(dataUrl, name) {
+  const blob = await (await fetch(dataUrl)).blob();
+  const meta = { name: (name || 'trade').replace(/[\\/:*?"<>|]/g, '-') + '.jpg', parents: [await shotFolder()] };
+  const fd = new FormData();
+  fd.append('metadata', new Blob([JSON.stringify(meta)], { type: 'application/json' }));
+  fd.append('file', blob);
+  let res = await fetch('https://www.googleapis.com/upload/drive/v3/files?uploadType=multipart&fields=id', { method: 'POST', headers: { Authorization: 'Bearer ' + accessToken }, body: fd });
+  if (res.status === 401) { await token(''); res = await fetch('https://www.googleapis.com/upload/drive/v3/files?uploadType=multipart&fields=id', { method: 'POST', headers: { Authorization: 'Bearer ' + accessToken }, body: fd }); }
+  if (!res.ok) throw new Error('Upload HTTP ' + res.status);
+  const id = (await res.json()).id; SHOTS[id] = dataUrl; return id;
+}
+function loadShot(id) {
+  if (SHOTS[id]) return Promise.resolve(SHOTS[id]);
+  if (!accessToken) return Promise.resolve(null);
+  if (!SHOT_LOADING[id]) SHOT_LOADING[id] = fetch('https://www.googleapis.com/drive/v3/files/' + encodeURIComponent(id) + '?alt=media', { headers: { Authorization: 'Bearer ' + accessToken } })
+    .then(r => r.ok ? r.blob() : null).then(b => b ? (SHOTS[id] = URL.createObjectURL(b)) : null).catch(() => null).finally(() => { delete SHOT_LOADING[id]; });
+  return SHOT_LOADING[id];
+}
+function hydrateShots() {
+  $$('img[data-sid]').forEach(img => { if (img.src !== BLANK && !img.src.startsWith('data:image/gif')) return; loadShot(img.dataset.sid).then(u => { if (u) img.src = u; }); });
+}
+// File names like "December1 1.png", "Apr13 2.png", "August21 1 2.png", "Mar18 123.png"
+const MONTHS = ['jan', 'feb', 'mar', 'apr', 'may', 'jun', 'jul', 'aug', 'sep', 'oct', 'nov', 'dec'];
+function parseShotName(name, path) {
+  const base = name.replace(/\.[a-z0-9]+$/i, '').trim();
+  const m = /^([A-Za-z]+)\s*(\d{1,2})(?:\s+([\d\s]+))?$/.exec(base);
+  if (!m) return null;
+  const mon = MONTHS.indexOf(m[1].slice(0, 3).toLowerCase()); if (mon < 0) return null;
+  const day = +m[2]; if (day < 1 || day > 31) return null;
+  let nums = [];
+  (m[3] || '1').trim().split(/\s+/).forEach(tok => { if (tok.length > 1 && +tok > 9) tok.split('').forEach(d => nums.push(+d)); else nums.push(+tok); });
+  nums = nums.filter(n => n > 0);
+  const y = /(20\d\d)/.exec(path || '');
+  return { mon, day, nums, year: y ? +y[1] : null };
+}
+function matchShots(files, overwrite, forceYear) {
+  const today = nyNow().date, dates = {};
+  uniq().forEach(t => { dates[t.date] = 1; });
+  return files.map(f => {
+    const p = parseShotName(f.name, f.webkitRelativePath || '');
+    const row = { f, p, date: null, trades: [], note: '' };
+    if (!p) { row.note = 'Name not understood'; return row; }
+    const md = '-' + String(p.mon + 1).padStart(2, '0') + '-' + String(p.day).padStart(2, '0');
+    const years = forceYear ? [forceYear] : p.year ? [p.year] : [2027, 2026, 2025, 2024];
+    row.date = years.map(y => y + md).find(d => d <= today && dates[d]) || null;
+    if (!row.date) { row.note = 'No trades that day'; return row; }
+    const day = dayList(row.date);
+    p.nums.forEach(n => { const t = day[n - 1]; if (t) row.trades.push(t); });
+    if (!row.trades.length) row.note = 'Day has only ' + day.length + ' trade' + (day.length === 1 ? '' : 's');
+    else if (!overwrite && row.trades.every(t => t.screenshot || t.shotId)) row.note = 'Already has a screenshot';
+    return row;
+  });
+}
+function bulkDialog(fileList) {
+  const files = [...fileList].filter(f => /^image\//.test(f.type) || /\.(png|jpe?g|webp|gif)$/i.test(f.name));
+  if (!files.length) { toast('No image files found'); return; }
+  let rows = matchShots(files, false, 0);
+  const rematch = d => { rows = matchShots(files, d.querySelector('#biOver').checked, +d.querySelector('#biYear').value); draw(); };
+  const draw = () => {
+    const ok = rows.filter(r => r.trades.length && !r.note);
+    $('#biTable').innerHTML = '<table><thead><tr><th>File</th><th>Day</th><th>Trade</th><th></th></tr></thead><tbody>' + rows.sort((a, b) => (a.date || '9').localeCompare(b.date || '9') || a.f.name.localeCompare(b.f.name)).map(r => '<tr><td class="small">' + esc(r.f.name) + '</td><td class="nw small">' + (r.date ? esc(fmtDay(r.date) + ' ' + r.date.slice(0, 4)) : '—') + '</td><td class="small">' + r.trades.map(t => esc((t.entryTime || '') + ' ' + mName(t.model) + ' ' + (isBE(t) ? 'BE' : fR(rOf(t))))).join('<br>') + '</td><td class="small ' + (r.note ? 'mute' : 'pos') + '">' + esc(r.note || 'Will attach') + '</td></tr>').join('') + '</tbody></table>';
+    $('#biGo').textContent = 'Attach ' + ok.length + ' screenshot' + (ok.length === 1 ? '' : 's');
+    $('#biGo').disabled = !ok.length;
+  };
+  dialog('<h2>Import screenshots</h2><p class="small mute">' + files.length + ' images. Check the matches, then attach. Trades are numbered by entry time on each day.</p><div class="row" style="align-items:center"><div class="fld" style="flex:0 1 220px;margin:0"><label class="f" for="biYear">Year</label><select id="biYear"><option value="0">Auto</option><option>2027</option><option>2026</option><option>2025</option></select></div><label class="chk small"><input type="checkbox" id="biOver"> Replace screenshots trades already have</label></div><div class="scroll" id="biTable" style="max-height:52vh;overflow:auto;margin:10px 0"></div><p class="small" id="biProg"></p><div class="row" style="justify-content:flex-end"><button class="btn" id="biX">Cancel</button><button class="btn pri" id="biGo"></button></div>', d => {
+    d.querySelector('#biX').onclick = closeDlg;
+    d.querySelector('#biOver').onchange = () => rematch(d);
+    d.querySelector('#biYear').onchange = () => rematch(d);
+    d.querySelector('#biGo').onclick = async () => {
+      if (!canDrive()) { toast('Connect Google Drive first (Settings), so the pictures are stored as files'); return; }
+      const todo = rows.filter(r => r.trades.length && !r.note);
+      d.querySelector('#biGo').disabled = true; d.querySelector('#biX').disabled = true;
+      let done = 0, fail = 0;
+      for (const r of todo) {
+        d.querySelector('#biProg').textContent = 'Uploading ' + (done + fail + 1) + ' of ' + todo.length + '…';
+        try {
+          const url = await compress(r.f);
+          const id = await uploadShot(url, r.date + ' ' + r.f.name.replace(/\.[a-z0-9]+$/i, ''));
+          r.trades.forEach(t => { const k = String(t.batchId || t.id); D.trades.filter(x => String(x.batchId || x.id) === k).forEach(x => { x.shotId = id; x.screenshot = null; }); });
+          done++;
+          if (done % 10 === 0) saveLocal();
+        } catch (e) { fail++; }
+      }
+      closeDlg(); save(); toast('Attached ' + done + ' screenshots' + (fail ? ', ' + fail + ' failed' : ''));
+    };
+    draw();
+  });
 }
 function queueSync() { if (!useDrive) return; clearTimeout(queueSync.k); queueSync.k = setTimeout(syncDrive, 1500); }
 
@@ -1042,7 +1149,7 @@ document.addEventListener('click', e => {
   const t = e.target;
   const goBtn = t.closest('[data-go]'); if (goBtn) { location.hash = goBtn.dataset.go; return; }
   const ed = t.closest('[data-edit]'); if (ed) { editDialog(ed.dataset.edit); return; }
-  const sh = t.closest('[data-shot]'); if (sh) { const tr = D.trades.find(x => String(x.id) === sh.dataset.shot); if (tr && tr.screenshot) showImg(tr.screenshot); return; }
+  const sh = t.closest('[data-shot]'); if (sh) { const tr = D.trades.find(x => String(x.id) === sh.dataset.shot); if (tr && tr.screenshot) showImg(tr.screenshot); else if (tr && tr.shotId) loadShot(tr.shotId).then(u => u ? showImg(u) : toast('Connect Google Drive to see this screenshot')); return; }
   const ev = t.closest('[data-ev]'); if (ev && !t.closest('button')) { selEval = ev.dataset.ev; renderEvals(); return; }
   const ee = t.closest('[data-evedit]'); if (ee) { evalDialog(V.evals.find(x => x.id === ee.dataset.evedit)); return; }
   const aj = t.closest('[data-adj]'); if (aj) { adjDialog(aj.dataset.adj); return; }
@@ -1174,6 +1281,9 @@ $('#dSave').onclick = async () => {
   } catch (e) { driveStatus('Save failed'); }
 };
 $('#rBtn').onclick = recoverShots;
+$('#biFiles').onclick = () => $('#biIn1').click();
+$('#biDir').onclick = () => $('#biIn2').click();
+['#biIn1', '#biIn2'].forEach(id => $(id).addEventListener('change', e => { if (e.target.files.length) bulkDialog(e.target.files); e.target.value = ''; }));
 $('#dOff').onclick = async () => { if (await ask('Stop syncing with Google Drive? Your Drive file stays as it is.', 'Disable sync')) { useDrive = false; LS.set('useDriveSync', 'false'); driveStatus(); } };
 
 // ───────── start ─────────
