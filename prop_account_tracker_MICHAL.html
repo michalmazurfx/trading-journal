@@ -35,7 +35,10 @@ button,input,select,textarea{font:inherit;color:inherit}
 .rail .foot{margin-top:auto;font-size:13px;color:var(--mute);padding:10px}
 .dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--mute);margin-right:6px}
 .dot.ok{background:var(--win)}.dot.bad{background:var(--loss)}
-main{padding:24px max(3vw,16px) 60px;max-width:1280px;width:100%}
+main{padding:24px max(3vw,16px) 60px;max-width:1640px;width:100%;margin-inline:auto}
+.calwrap{display:grid;gap:16px;grid-template-columns:minmax(0,1fr)}
+@media(min-width:1300px){.calwrap{grid-template-columns:minmax(0,1fr) minmax(320px,400px)}}
+.cd[data-day]{cursor:pointer}.cd.sel{outline:2px solid var(--ink);outline-offset:-2px}
 .view{display:none}.view.on{display:block}
 .head{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:12px;margin-bottom:18px}
 .sub{color:var(--mute);margin-top:6px}
@@ -199,7 +202,7 @@ details summary{cursor:pointer;font-weight:600;min-height:36px;display:flex;alig
         <div class="fld"><label class="f">Direction</label><div class="seg" id="fDir"><button data-v="long">Long</button><button data-v="short">Short</button></div></div>
         <div class="fld"><label class="f">Grade</label><div class="seg" id="fGrade"><button data-v="A">A</button><button data-v="B">B</button><button data-v="C">C</button><button data-v="troll">Troll</button></div></div>
       </div>
-      <div class="fld"><label class="f">Result <span id="fRhint"></span></label><div class="seg" id="fRes"><button data-v="win" data-c="w">Win</button><button data-v="loss" data-c="l">Loss</button><button data-v="be_win" data-c="b">BE (was winning)</button><button data-v="be_loss" data-c="b">BE (was losing)</button></div></div>
+      <div class="fld"><label class="f">Result <span id="fRhint"></span></label><div class="seg" id="fRes"><button data-v="win" data-c="w">Win</button><button data-v="loss" data-c="l">Loss</button><button data-v="be_win" data-c="b">BE, then hit TP</button><button data-v="be_loss" data-c="b">BE, then hit SL</button></div></div>
       <div class="row">
         <div class="fld"><label class="f" for="fDate">Date</label><input type="date" id="fDate"></div>
         <div class="fld"><label class="f" for="fEntry">Entry (NY)</label><input type="time" id="fEntry"></div>
@@ -242,12 +245,14 @@ details summary{cursor:pointer;font-weight:600;min-height:36px;display:flex;alig
 <section class="view" id="v-calendar">
   <div class="head"><div><h1 id="calT">Calendar</h1><div class="sub" id="calS"></div></div>
     <div class="row" style="align-items:center"><div class="seg" id="calMode"><button data-v="new">New model</button><button data-v="old">Old H1</button></div></div></div>
+  <div class="calwrap"><div>
   <div class="card" id="calBox">
     <div class="row" style="justify-content:space-between;align-items:center;margin-bottom:14px"><button class="btn" id="calPrev" aria-label="Previous month">‹</button><h2 id="calMonth" style="margin:0"></h2><button class="btn" id="calNext" aria-label="Next month">›</button></div>
     <div class="cal" id="calGrid"></div>
     <div class="kpis" id="calSum" style="margin:16px 0 0"></div>
   </div>
   <div class="row" style="justify-content:flex-end;margin-top:12px"><button class="btn" id="calJpg">Export as JPG</button></div>
+  </div><div class="grid" style="align-content:start"><div class="card"><h2 id="cdT">Day</h2><div id="cdBody"></div></div><div class="card" id="cmSetup"></div></div></div>
 </section>
 
 <!-- STATS -->
@@ -625,7 +630,7 @@ async function addTrade() {
 }
 
 // ───────── renderers ─────────
-let view = 'today', selEval = null, calMode = 'new', calUnit = 'r', calMonth = null, sRange = 'new', hLimit = 40;
+let calSel = null, view = 'today', selEval = null, calMode = 'new', calUnit = 'r', calMonth = null, sRange = 'new', hLimit = 40;
 function tradeRow(t, opts = {}) {
   const f = t.date >= S().newFrom ? flags(t) : [];
   const shot = t.screenshot ? '<img class="thumb" data-shot="' + esc(t.id) + '" src="' + t.screenshot + '" alt="Screenshot">'
@@ -723,6 +728,8 @@ function renderCal() {
   $('#calMonth').textContent = first.toLocaleDateString('en-GB', { month: 'long', year: 'numeric' });
   const tr = calTrades(), byDay = {};
   tr.forEach(t => { (byDay[t.date] = byDay[t.date] || []).push(t); });
+  const mDates = Object.keys(byDay).filter(d => d.slice(0, 7) === calMonth).sort();
+  if (!calSel || !byDay[calSel] || calSel.slice(0, 7) !== calMonth) calSel = mDates[mDates.length - 1] || null;
   const val = d => { const l = byDay[d] || []; if (usd) { const c = checkOf(d); return c ? +c.real : sumR(l) * s.risk; } return sumR(l); };
   const show = v => usd ? f$(v) : fR(v);
   let html = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri'].map(x => '<div class="dh">' + x + '</div>').join('') + '<div class="dh wkc">Week</div>';
@@ -735,7 +742,7 @@ function renderCal() {
       if (inM && l.length) { mTot += v; mN += l.length; mDays++; if (v > 0) mGreen++; l.forEach(t => { if (t.result === 'win') mW++; if (t.result === 'loss') mL++; }); }
       if (i > 4) continue;
       const c = l.length ? (v > 0.0001 ? 'w' : v < -0.0001 ? 'l' : 'b') : '';
-      html += '<div class="cd ' + c + (inM ? '' : ' out') + (dd === now ? ' today' : '') + '"><span class="dn">' + pd(dd).getDate() + '</span>' + (l.length && inM ? '<span class="dv ' + cls(v) + '">' + show(v) + '</span><span class="dd">' + l.map(t => '<i style="background:var(--' + (resC(t) === 'w' ? 'win' : resC(t) === 'l' ? 'loss' : 'be') + ')"></i>').join('') + '</span>' : '<span></span>') + '</div>';
+      html += '<div class="cd ' + c + (inM ? '' : ' out') + (dd === now ? ' today' : '') + (dd === calSel ? ' sel' : '') + '"' + (l.length && inM ? ' data-day="' + dd + '" tabindex="0"' : '') + '><span class="dn">' + pd(dd).getDate() + '</span>' + (l.length && inM ? '<span class="dv ' + cls(v) + '">' + show(v) + '</span><span class="dd">' + l.map(t => '<i style="background:var(--' + (resC(t) === 'w' ? 'win' : resC(t) === 'l' ? 'loss' : 'be') + ')"></i>').join('') + '</span>' : '<span></span>') + '</div>';
     }
     html += '<div class="cd wk wkc"><span class="dn">' + wkN + ' trades</span><span class="dv ' + (wkN ? cls(wk) : 'mute') + '">' + (wkN ? show(wk) : '—') + '</span><span></span></div>';
     d = addDays(d, 7);
@@ -745,6 +752,11 @@ function renderCal() {
   $('#calS').textContent = calMode === 'new' ? 'Only the four new setups' : 'Every trade that is not one of the four new setups';
   const wr = mW + mL ? Math.round(mW / (mW + mL) * 100) + '%' : '—';
   $('#calSum').innerHTML = [[show(mTot), 'month', cls(mTot)], [mN, 'trades'], [wr, 'win rate'], [mGreen + '/' + mDays, 'green days']].map(k => '<div class="kpi"><b class="' + (k[2] || '') + '">' + k[0] + '</b><span>' + k[1] + '</span></div>').join('');
+  const dl = calSel ? (byDay[calSel] || []).sort(cmp) : [];
+  $('#cdT').textContent = calSel ? fmtLong(calSel) + ': ' + fR(sumR(dl)) : 'No trades this month';
+  $('#cdBody').innerHTML = calSel ? '<div class="tl">' + dl.map(t => tradeRow(t)).join('') + '</div><p class="small mute" style="margin:8px 0 0">Click a day in the calendar to see its trades.</p>' : '<p class="mute">Pick a month with trades.</p>';
+  const ml = tr.filter(t => t.date.slice(0, 7) === calMonth && counts(t));
+  $('#cmSetup').innerHTML = barsHtml('This month by setup', grp(ml, t => t.model, NEW), mName).replace(/^<div class="card">|<\/div>$/g, '');
 }
 function inRange(date, range, from, to) {
   const now = nyNow().date, s = S();
@@ -762,6 +774,18 @@ function grp(list, keyFn, order) {
   list.forEach(t => { const k = keyFn(t); if (k == null) return; (g[k] = g[k] || []).push(t); });
   let keys = Object.keys(g); if (order) keys = order.filter(k => g[k]).concat(keys.filter(k => !order.includes(k))); else keys.sort();
   return keys.map(k => { const l = g[k], w = l.filter(t => t.result === 'win').length, lo = l.filter(t => t.result === 'loss').length; return { k, n: l.length, r: sumR(l), wr: w + lo ? Math.round(w / (w + lo) * 100) : null }; });
+}
+// Was moving to BE worth it? be_win = price went on to TP after BE, be_loss = it went on to the stop (same meaning as v13).
+function beCard(list) {
+  const s = S(), be = list.filter(isBE), tp = be.filter(t => t.result === 'be_win').length, sl = be.length - tp;
+  if (!be.length) return '<div class="card"><h2>Moving to BE</h2><p class="mute">No BE trades in this range.</p></div>';
+  const held = tp * s.winR - sl;            // R you would have had without moving the stop
+  const verdict = held > 0.001 ? 'BE cost you ' + held.toFixed(2) + 'R' : held < -0.001 ? 'BE saved you ' + (-held).toFixed(2) + 'R' : 'BE made no difference';
+  const by = NEW.map(id => { const b = be.filter(t => t.model === id), w = b.filter(t => t.result === 'be_win').length; return { id, n: b.length, w, h: w * s.winR - (b.length - w) }; }).filter(x => x.n);
+  return '<div class="card"><h2>Moving to BE: ' + esc(verdict) + '</h2>' +
+    '<p style="margin:-4px 0 12px">' + be.length + ' of ' + list.length + ' trades went BE (' + Math.round(be.length / list.length * 100) + '%). Afterwards ' + tp + ' went on to TP and ' + sl + ' to the stop. Holding all of them would have made <b class="' + cls(held) + '">' + fR(held) + '</b> instead of 0R' + (be.length < 15 ? '. Still a small sample.' : '.') + '</p>' +
+    '<div class="bars">' + by.map(x => { const w = Math.min(50, Math.abs(x.h) / Math.max(1, ...by.map(y => Math.abs(y.h))) * 50); return '<div class="bar"><span class="lb">' + esc(mName(x.id)) + '</span><span class="tk"><span class="mid"></span><i style="' + (x.h >= 0 ? 'left:50%' : 'right:50%') + ';width:' + w + '%;background:var(--' + (x.h >= 0 ? 'loss' : 'win') + ')"></i></span><span class="v ' + (x.h > 0 ? 'neg' : x.h < 0 ? 'pos' : 'zero') + '">' + (x.h > 0 ? 'cost ' : x.h < 0 ? 'saved ' : '') + Math.abs(x.h).toFixed(1) + 'R</span><span class="c">' + x.n + ' BE · ' + x.w + ' TP</span></div>'; }).join('') + '</div>' +
+    '<p class="small mute" style="margin:10px 0 0">For each BE trade, log whether price then hit TP or the stop. Holding: a win is +' + s.winR + 'R, a loss −1R.</p></div>';
 }
 function barsHtml(title, rows, lab) {
   if (!rows.length) return '<div class="card"><h2>' + title + '</h2><p class="mute">No trades in this range.</p></div>';
@@ -814,12 +838,13 @@ function renderStats() {
   const skR = sk.reduce((a, x) => a + (x.would === 'win' ? s.winR : x.would === 'loss' ? -1 : 0), 0);
   $('#sBreak').innerHTML = barsHtml('By setup', grp(list, t => t.model, NEW), mName) +
     barsHtml('By M15 candle (NY)', grp(list, t => { const m = mins(t.entryTime); return m == null ? null : hm(m - m % 15); })) +
-    barsHtml('M15 vs H1', grp(list.filter(isNewT), t => t.model.slice(0, 3).toUpperCase())) +
+    barsHtml('M15 vs H1', grp(list.filter(isNewT), t => t.model.split('_')[0].toUpperCase())) +
     barsHtml('Continuation vs Revy', grp(list.filter(isNewT), t => /cont/.test(t.model) ? 'Continuation' : 'Revy')) +
     barsHtml('Trade number of the day', grp(list, numOf)) +
     barsHtml('After the previous trade', grp(list, prevOf, ['First trade of the day', 'After a win', 'After a loss', 'After a BE'])) +
     barsHtml('Long vs short', grp(list, t => t.direction === 'short' ? 'Short' : 'Long', ['Long', 'Short'])) +
     barsHtml('By weekday', grp(list, t => pd(t.date).toLocaleDateString('en-GB', { weekday: 'long' }), ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday'])) +
+    beCard(list) +
     barsHtml('By grade', grp(list, t => t.grade === 'troll' ? 'Troll' : t.grade || 'None', ['A', 'B', 'C', 'Troll'])) +
     '<div class="card"><h2>Not taken setups</h2>' + (sk.length ? '<p style="margin:0">' + sk.length + ' skipped · they would have made <b class="' + cls(skR) + '">' + fR(skR) + '</b> (' + sk.filter(x => x.would === 'win').length + ' wins, ' + sk.filter(x => x.would === 'loss').length + ' losses, ' + sk.filter(x => x.would === 'unknown').length + ' not sure).</p>' : '<p class="mute">None logged in this range.</p>') + '</div>';
 }
@@ -842,7 +867,7 @@ function editDialog(id) {
   const opt = (arr, v) => arr.map(o => '<option value="' + esc(o[0]) + '"' + (o[0] === v ? ' selected' : '') + '>' + esc(o[1]) + '</option>').join('');
   const models = Object.keys(D.models).map(k => [k, mFull(k)]);
   dialog('<h2>Edit trade</h2><div class="row"><div class="fld"><label class="f" for="eM">Setup</label><select id="eM">' + opt(models, t.model) + '</select></div><div class="fld"><label class="f" for="eD">Direction</label><select id="eD">' + opt([['long', 'Long'], ['short', 'Short']], t.direction) + '</select></div></div>' +
-    '<div class="row"><div class="fld"><label class="f" for="eR">Result</label><select id="eR">' + opt([['win', 'Win'], ['loss', 'Loss'], ['be_win', 'BE (was winning)'], ['be_loss', 'BE (was losing)']], t.result) + '</select></div><div class="fld"><label class="f" for="eRv">R</label><input type="number" step="0.05" id="eRv" value="' + esc(t.rValue) + '"></div><div class="fld"><label class="f" for="eG">Grade</label><select id="eG">' + opt([['A', 'A'], ['B', 'B'], ['C', 'C'], ['troll', 'Troll']], t.grade) + '</select></div></div>' +
+    '<div class="row"><div class="fld"><label class="f" for="eR">Result</label><select id="eR">' + opt([['win', 'Win'], ['loss', 'Loss'], ['be_win', 'BE, then hit TP'], ['be_loss', 'BE, then hit SL']], t.result) + '</select></div><div class="fld"><label class="f" for="eRv">R</label><input type="number" step="0.05" id="eRv" value="' + esc(t.rValue) + '"></div><div class="fld"><label class="f" for="eG">Grade</label><select id="eG">' + opt([['A', 'A'], ['B', 'B'], ['C', 'C'], ['troll', 'Troll']], t.grade) + '</select></div></div>' +
     '<div class="row"><div class="fld"><label class="f" for="eDt">Date</label><input type="date" id="eDt" value="' + esc(t.date) + '"></div><div class="fld"><label class="f" for="eE">Entry</label><input type="time" id="eE" value="' + esc(t.entryTime || '') + '"></div><div class="fld"><label class="f" for="eX">Exit</label><input type="time" id="eX" value="' + esc(t.exitTime || '') + '"></div></div>' +
     '<div class="fld"><label class="f" for="eN">Note</label><input type="text" id="eN" value="' + esc(t.note || '') + '"></div>' +
     '<div class="fld"><label class="f" for="eS">Screenshot</label><input type="file" id="eS" accept="image/*">' + (t.screenshot || t.shotId ? '<label class="chk small"><input type="checkbox" id="eSx"> Remove the current screenshot</label>' : '') + '</div>' +
@@ -1176,6 +1201,8 @@ $('#sAdd').onclick = () => {
 };
 // calendar
 $('#calMode').addEventListener('click', e => { const b = e.target.closest('button'); if (b) { calMode = b.dataset.v; renderCal(); } });
+$('#calGrid').addEventListener('click', e => { const c = e.target.closest('[data-day]'); if (c) { calSel = c.dataset.day; renderCal(); } });
+$('#calGrid').addEventListener('keydown', e => { const c = e.target.closest('[data-day]'); if (c && e.key === 'Enter') { calSel = c.dataset.day; renderCal(); } });
 $('#calPrev').onclick = () => { const d = pd(calMonth + '-01'); d.setMonth(d.getMonth() - 1); calMonth = ds(d).slice(0, 7); renderCal(); };
 $('#calNext').onclick = () => { const d = pd(calMonth + '-01'); d.setMonth(d.getMonth() + 1); calMonth = ds(d).slice(0, 7); renderCal(); };
 $('#calJpg').onclick = async () => {
